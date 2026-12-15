@@ -63,8 +63,6 @@ The program prints four lines in the `for` format, four lines from the foreach l
 * **Question 1:** If the elements of the `numbers` array are changed to 5.0, 12867, 7.5, 2000000, what happens? Why?
   * **Answer:** The program **fails to compile** with `error: incompatible types: possible lossy conversion from double to int` on the lines that assign `5.0` and `7.5` (2 errors). The values `12867` and `2000000` are valid `int` values, so they are not the problem. It happens because the array is declared as `int[]`, so every element can only hold an `int`. Java refuses to narrow a `double` to an `int` automatically, since the decimal part would be lost. The fix is to declare the array as `double[]`; the output then becomes `5.0`, `12867.0`, `7.5`, `2000000.0`.
 
-  ![Compile error Question 1](images/P1_Q1.png)
-
 * **Question 2:** Modify the program by initializing the array elements at the same time the array is declared.
   * **Answer:** The array is declared with `int[] numbers = { 5, 13, -7, 17 };`. The size (4) is determined automatically from the number of values, so `new int[4]` and the four separate assignments are no longer needed. The modified program is shown below together with Question 3 (file `NumberArray20Modifed.java`).
 
@@ -100,7 +98,6 @@ public class NumberArray20Modifed {
 * **Question 4:** If the condition in the `for` loop is changed to `i <= 4`, what is the output? Why?
   * **Answer:** The program prints the four valid lines (`Numbers[0]` to `Numbers[3]`) and then stops with `Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4`. The array has 4 elements, so the valid indexes are only 0 to 3. When `i` becomes 4, `numbers[4]` does not exist. This is a **runtime error**: the program compiles successfully and fails only while running.
 
-  ![Runtime error Question 4](images/P1_Q4.png)
 
 * **Question 5:** What is the difference between displaying an array with a `for` loop, a foreach loop, and `Arrays.toString()`? When should each be used?
   * **Answer:** The **`for` loop** gives access to the index `i`, so it is the most flexible: use it when the index is needed (for example to print `numbers[i]`), when modifying elements, or when comparing neighbouring elements such as `arr[i]` and `arr[i+1]`. The **foreach loop** is shorter and safer from index mistakes, but it gives only the value, not the index, and cannot be used to change the array contents: use it when I only need to read or display every element. **`Arrays.toString()`** prints the whole array on one line as `[5, 13, -7, 17]` without any loop: use it for quick checking or debugging of the array contents.
@@ -177,43 +174,13 @@ public class ScoreArray20Modif1 {
 ![Output Experiment 2 Question 2](images/P2_Q2.png)
 
 * **Question 3:** Change the loops in steps 4 and 5 from `for` to foreach. Can all parts be converted? Explain.
-  * **Answer:** **Only the display loop (step 5) can be converted.** The input loop (step 4) cannot, because `finalScores[i] = input.nextInt();` must write to a specific index. In a foreach loop, the loop variable is only a **copy** of the element value, so assigning to it does not change the array. I tested this: a foreach that assigns `v = 99` to every element still leaves the array as `[0, 0, 0]`. The display loop only reads values, so it works with foreach, but the foreach has no index, so the student number must be tracked with a separate counter variable (`no`). The program is in `ScoreArray20Modif3.java`; the input stays as a regular `for` loop.
+  * **Answer:** **Only the display loop (step 5) can be converted.** The input loop (step 4) cannot, because `finalScores[i] = input.nextInt();` must write to a specific index. In a foreach loop, the loop variable is only a **copy** of the element value, so assigning to it does not change the array. I tested this: a foreach that assigns `v = 99` to every element still leaves the array as `[0, 0, 0]`. The display loop only reads values, so it works with foreach, but the foreach has no index, so the student number must be tracked with a separate counter variable (`no`). the input stays as a regular `for` loop.
 
-#### 2.2.6 Modified Program Code - Question 3 (`ScoreArray20Modif3.java`)
-```java
-package week12;
-import java.util.Scanner;
-public class ScoreArray20Modif3 {
-    public static void main(String[] args) {
-
-        int[] finalScores = new int[10];
-        Scanner input = new Scanner(System.in);
-
-        // Input tetap memakai for biasa: foreach tidak punya indeks dan tidak bisa mengisi elemen
-        for (int i = 0; i < finalScores.length; i++) {
-            System.out.print("Enter the score for student #" + (i + 1) + ": ");
-            finalScores[i] = input.nextInt();
-        }
-
-        // Tampilan memakai foreach: nomor siswa dihitung dengan variabel penghitung
-        int no = 1;
-        for (int score : finalScores) {
-            String status = (score > 70) ? "PASS" : "FAIL";
-            System.out.println("Student #" + no + ": " + score + " (" + status + ")");
-            no++;
-        }
-        input.close();
-    }
-}
-```
-
-#### 2.2.7 Modified Program Screenshot - Question 3
-![Output Experiment 2 Question 3](images/P2_Q3.png)
 
 * **Question 4:** Modify the program so that it also displays the number of students who passed and failed.
   * **Answer:** Two counters, `passCount` and `failCount`, start at 0. Inside the display loop, `passCount++` runs when the score is greater than 70, otherwise `failCount++` runs. After the loop, both totals are printed. With the sample data the result is **6 passed and 4 failed**, which adds up to the 10 students.
 
-#### 2.2.8 Modified Program Code - Question 4 (`ScoreArray20Modif2.java`)
+#### 2.2.6 Modified Program Code - Question 4 (`ScoreArray20Modif2.java`)
 ```java
 package week12;
 import java.util.Scanner;
@@ -247,7 +214,7 @@ public class ScoreArray20Modif2 {
 }
 ```
 
-#### 2.2.9 Modified Program Screenshot - Question 4
+#### 2.2.7 Modified Program Screenshot - Question 4
 ![Output Experiment 2 Question 4](images/P2_Q4.png)
 
 ---
@@ -369,8 +336,6 @@ public class AverageScoreArray20Modif {
 #### 2.3.5 Modified Program Screenshot
 ![Output Experiment 3 modified, n = 10](images/P3M.png)
 
-![Output Experiment 3 modified, n = 3](images/P3M_n3.png)
-
 * **Question 3:** Why is `(double) total / studentScores.length` used instead of `total / studentScores.length`?
   * **Answer:** Both `total` and `length` are `int`, so `total / length` is an **integer division** that drops the decimal part: `712 / 10` gives **71**, not 71.2 (and `230 / 3` gives 76 instead of 76.666...). The cast `(double) total` converts the total to `double` first, so the division becomes a decimal division and gives the exact average, **71.2**. The cast must be placed on `total` (or on the length) *before* the division; casting the finished result would be too late because the decimals are already lost.
 
@@ -412,8 +377,6 @@ With `key = 90` the program prints `Score 90 was found at index: 2`. After chang
 
 ![Output Part A, key = 90](images/P4A.png)
 
-![Output Part A, key = 100](images/P4A_key100.png)
-
 #### 2.4.3 Answers to Questions - Part A
 
 * **Question 1:** Explain the meaning of the `break;` statement in the Part A code.
@@ -454,8 +417,6 @@ public class ScoreSearch20Modif {
 ```
 
 ![Output intermediate version, key = 90](images/P4A_M.png)
-
-![Output intermediate version, key = 100](images/P4A_M_key100.png)
 
 * **Question 3:** Modify Part A so that it displays "The value you are looking for was not found" in a more informative format when the key does not exist.
   * **Answer:** The not-found message now repeats the key and the number of elements that were searched: `The value you are looking for was not found: score 100 does not exist in the array of 5 elements.` This is more informative than the original `score: 100Key not found.`, which also lacks a space between the number and the text. When the key is found, the output is `Score 90 was found at index: 2`.
@@ -636,8 +597,6 @@ Input: 10 scores (85, 60, 72, 90, 45, 78, 66, 95, 50, 71). Result: average **71.
 
 ![Output Assignment 1](images/T1.png)
 
-![Output Assignment 1, invalid input 0](images/T1_invalid.png)
-
 ### 3.2 Assignment 2 - Campus Cafe Ordering Application
 
 The program stores the menu and prices in two parallel arrays, prints the menu, and then:
@@ -731,8 +690,6 @@ Test 1: search `toast` (found, Rp 10000), order 3 items: Fried Rice, cappuccino,
 ![Output Assignment 2, normal order](images/T2.png)
 
 Test 2: search `Sate` (not available), order 2 items: `Pizza` is rejected with `Invalid menu item! Please choose from the available menu list.` and the question is repeated; then Toast and French Fries are accepted. **Total Cost Rp 22000** (10000 + 12000).
-
-![Output Assignment 2, not found and invalid item](images/T2_invalid.png)
 
 ---
 
