@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" width="100%" height="256" role="img" aria-label="Semester 1 5-Phase Curriculum Pipeline">
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B101B"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+      @keyframes topPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      .track-dash { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+      .p1 { animation: topPulse 5s ease-in-out infinite 0s; }
+      .p2 { animation: topPulse 5s ease-in-out infinite 1s; }
+      .p3 { animation: topPulse 5s ease-in-out infinite 2s; }
+      .p4 { animation: topPulse 5s ease-in-out infinite 3s; }
+      .p5 { animation: topPulse 5s ease-in-out infinite 4s; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="256" rx="16" fill="#080C14" stroke="#1E293B" stroke-width="1.2"/>
+
+  <text x="28" y="34" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.8" class="mono">SEMESTER 1 CURRICULUM PIPELINE</text>
+  <text x="1172" y="34" text-anchor="end" fill="#475569" font-size="11" font-weight="600" letter-spacing="1.2" class="mono">5 PHASES · 14 WEEKS · 98 JAVA FILES</text>
+  <line x1="24" y1="48" x2="1176" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- 5 cards: width=212, gap=23. x=24, 259, 494, 729, 964 -->
+  <!-- Connectors -->
+  <path d="M 236 146 L 259 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 236 146 L 259 146" stroke="#94A3B8" stroke-width="2" fill="none" class="track-dash"/>
+
+  <path d="M 471 146 L 494 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 471 146 L 494 146" stroke="#F89820" stroke-width="2" fill="none" class="track-dash"/>
+
+  <path d="M 706 146 L 729 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 706 146 L 729 146" stroke="#38BDF8" stroke-width="2" fill="none" class="track-dash"/>
+
+  <path d="M 941 146 L 964 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 941 146 L 964 146" stroke="#34D399" stroke-width="2" fill="none" class="track-dash"/>
+
+  <circle r="3.5" fill="#CBD5E1" filter="url(#softGlow)">
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 236 146 L 259 146"/>
+  </circle>
+  <circle r="3.5" fill="#FBBF24" filter="url(#softGlow)">
+    <animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 471 146 L 494 146"/>
+  </circle>
+  <circle r="3.5" fill="#38BDF8" filter="url(#softGlow)">
+    <animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 706 146 L 729 146"/>
+  </circle>
+  <circle r="3.5" fill="#34D399" filter="url(#softGlow)">
+    <animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="M 941 146 L 964 146"/>
+  </circle>
+
+  <!-- Phase 01: Foundations -->
+  <g transform="translate(24, 68)">
+    <rect width="212" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="3.5" rx="1.75" fill="#94A3B8" class="p1"/>
+    <text x="16" y="30" fill="#CBD5E1" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">01 · FOUNDATIONS</text>
+    <text x="16" y="56" fill="#F8FAFC" font-size="16.5" font-weight="700" class="sans">Variables &amp; I/O</text>
+    <text x="16" y="82" fill="#94A3B8" font-size="12" class="sans">Data types, operators,</text>
+    <text x="16" y="100" fill="#94A3B8" font-size="12" class="sans">casting &amp; sequential math</text>
+    <rect x="16" y="124" width="88" height="24" rx="6" fill="#94A3B8" fill-opacity="0.12" stroke="#94A3B8" stroke-opacity="0.35"/>
+    <text x="60" y="140" text-anchor="middle" fill="#E2E8F0" font-size="10.5" font-weight="600" class="mono">Week 1–4</text>
+    <text x="196" y="140" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">19 files</text>
+  </g>
+
+  <!-- Phase 02: Control Flow -->
+  <g transform="translate(259, 68)">
+    <rect width="212" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="3.5" rx="1.75" fill="#F89820" class="p2"/>
+    <text x="16" y="30" fill="#FBBF24" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">02 · BRANCHING</text>
+    <text x="16" y="56" fill="#F8FAFC" font-size="16.5" font-weight="700" class="sans">Selection &amp; Logic</text>
+    <text x="16" y="82" fill="#94A3B8" font-size="12" class="sans">if/else, switch, ternary,</text>
+    <text x="16" y="100" fill="#94A3B8" font-size="12" class="sans">nested gates &amp; case study</text>
+    <rect x="16" y="124" width="88" height="24" rx="6" fill="#F89820" fill-opacity="0.12" stroke="#F89820" stroke-opacity="0.35"/>
+    <text x="60" y="140" text-anchor="middle" fill="#FBBF24" font-size="10.5" font-weight="600" class="mono">Week 5–7</text>
+    <text x="196" y="140" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">14 files</text>
+  </g>
+
+  <!-- Phase 03: Iteration -->
+  <g transform="translate(494, 68)">
+    <rect width="212" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="3.5" rx="1.75" fill="#38BDF8" class="p3"/>
+    <text x="16" y="30" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">03 · ITERATION</text>
+    <text x="16" y="56" fill="#F8FAFC" font-size="16.5" font-weight="700" class="sans">Loops &amp; Matrices</text>
+    <text x="16" y="82" fill="#94A3B8" font-size="12" class="sans">for, while, do-while,</text>
+    <text x="16" y="100" fill="#94A3B8" font-size="12" class="sans">nested pattern grids</text>
+    <rect x="16" y="124" width="92" height="24" rx="6" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <text x="62" y="140" text-anchor="middle" fill="#7DD3FC" font-size="10.5" font-weight="600" class="mono">Week 9–10</text>
+    <text x="196" y="140" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">16 files</text>
+  </g>
+
+  <!-- Phase 04: Arrays -->
+  <g transform="translate(729, 68)">
+    <rect width="212" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="3.5" rx="1.75" fill="#34D399" class="p4"/>
+    <text x="16" y="30" fill="#34D399" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">04 · STRUCTURES</text>
+    <text x="16" y="56" fill="#F8FAFC" font-size="16.5" font-weight="700" class="sans">1D &amp; 2D Arrays</text>
+    <text x="16" y="82" fill="#94A3B8" font-size="12" class="sans">Search, sort, jagged rows,</text>
+    <text x="16" y="100" fill="#94A3B8" font-size="12" class="sans">cinema &amp; SIAKAD grids</text>
+    <rect x="16" y="124" width="98" height="24" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.35"/>
+    <text x="65" y="140" text-anchor="middle" fill="#6EE7B7" font-size="10.5" font-weight="600" class="mono">Week 12–13</text>
+    <text x="196" y="140" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">25 files</text>
+  </g>
+
+  <!-- Phase 05: Functions & Recursion -->
+  <g transform="translate(964, 68)">
+    <rect width="212" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="212" height="3.5" rx="1.75" fill="#A78BFA" class="p5"/>
+    <text x="16" y="30" fill="#C4B5FD" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">05 · ABSTRACTION</text>
+    <text x="16" y="56" fill="#F8FAFC" font-size="16.5" font-weight="700" class="sans">Methods &amp; Recursion</text>
+    <text x="16" y="82" fill="#94A3B8" font-size="12" class="sans">Static methods, varargs,</text>
+    <text x="16" y="100" fill="#94A3B8" font-size="12" class="sans">base cases &amp; call stacks</text>
+    <rect x="16" y="124" width="98" height="24" rx="6" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.35"/>
+    <text x="65" y="140" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="600" class="mono">Week 14–16</text>
+    <text x="196" y="140" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">24 files</text>
+  </g>
+</svg>

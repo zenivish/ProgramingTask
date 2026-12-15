@@ -1,0 +1,23 @@
+# Compiled Java bytecode
+*.class
+*.jar
+*.war
+*.ear
+
+# Build & output directories
+out/
+bin/
+build/
+target/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.iml
+*.swp
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

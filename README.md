@@ -1,25 +1,25 @@
 <div align="center">
-  <img src="assets/hero-banner.svg" alt="ProgramingTask — Java Programming Semester 1" width="100%" />
+  <img src="assets/hero-banner.svg" alt="ProgramingTask — Polinema Informatics Engineering Archive (Semesters 01–08)" width="100%" />
 </div>
 
 <div align="center">
   <br />
-  <img src="https://img.shields.io/badge/Java-SE-F89820?style=flat-square&logo=openjdk&logoColor=white&labelColor=0D1320" alt="Java SE" />
-  <img src="https://img.shields.io/badge/Polinema-TI--1I-38BDF8?style=flat-square&labelColor=0D1320" alt="Polinema TI-1I" />
-  <img src="https://img.shields.io/badge/Academic_Year-2026%2F2027-34D399?style=flat-square&labelColor=0D1320" alt="2026/2027" />
-  <img src="https://img.shields.io/badge/Archive-78_Java_Files-A78BFA?style=flat-square&labelColor=0D1320" alt="78 Java Files" />
+  <img src="https://img.shields.io/badge/Polinema-D--IV_TI_1I-38BDF8?style=flat-square&labelColor=0D1320" alt="Polinema D-IV TI-1I" />
+  <img src="https://img.shields.io/badge/Semesters-01_to_08-F89820?style=flat-square&labelColor=0D1320" alt="Semesters 01 to 08" />
+  <img src="https://img.shields.io/badge/Semester_1-98_Java_Files-34D399?style=flat-square&logo=openjdk&logoColor=white&labelColor=0D1320" alt="98 Java Files" />
+  <img src="https://img.shields.io/badge/Build-100%25_Verified-A78BFA?style=flat-square&labelColor=0D1320" alt="Build Verified" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="assets/metrics-strip.svg" alt="Repository Telemetry: 10 Weekly Modules, 78 Java Programs, 66 Output Captures, 56 Git Commits" width="100%" />
+  <img src="assets/metrics-strip.svg" alt="Archive Telemetry: 8 Semester Slots, 14 Weekly Modules, 98 Source Programs, 75 Output Captures" width="100%" />
 </div>
 
 <br />
 
-> **Fundamental Programming (*Dasar Pemrograman*) — Semester 1 Archive**  
-> Complete lab experiments, case studies, and verified terminal captures written in Java by **Mohammad Wisnu** (`264107020193`, Class **TI-1I / No. 20**), Informatics Engineering, **Politeknik Negeri Malang**.
+> **Academic Programming Archive — Politeknik Negeri Malang**  
+> Structured multi-semester repository storing weekly jobsheets, lab experiments, case studies, and verified terminal outputs by **Mohammad Wisnu** (`264107020193`, Class **TI-1I / No. 20**), **D-IV Teknik Informatika**.
 
 <br />
 
@@ -27,60 +27,78 @@
   <img src="assets/divider.svg" alt="" width="100%" />
 </div>
 
-## Curriculum Architecture
+## Semester Roadmap (`Semester1` – `Semester8`)
 
 <div align="center">
-  <img src="assets/curriculum-pipeline.svg" alt="Curriculum Progression Pipeline: Control Flow, Iteration, Arrays, Functions & Recursion" width="100%" />
+  <img src="assets/semester-roadmap.svg" alt="8-Semester Academic Progression Roadmap" width="100%" />
 </div>
 
----
+<br />
 
-## Module Matrix
+Every semester lives in its own top-level directory (`Semester1/` through `Semester8/`), subdivided into standardized weekly jobsheet modules (`week1/`, `week2/`, ...).
 
-Every module directory contains standalone Java source files, documented lab reports (`README.md`), and output captures (`images/`).
-
-| Week | Jobsheet | Focus & Core Concepts | Source | Lab Report |
-| :--- | :--- | :--- | :---: | :---: |
-| **Week 05** | Jobsheet 4 — Selection I | `if`, `if-else`, `else-if`, `switch-case`, ternary operator, queue & parking systems | `7` `.java` | [Report](Week5/README.md) |
-| **Week 06** | Jobsheet 5 — Logical & Nested If | Compound boolean gates, nested lab access, thesis attendance, assistant selection | `5` `.java` | [Report](Week6/README.md) |
-| **Week 07** | Jobsheet 6 — Case Study & Git | Coffee shop POS with tiered discounts (`StudiKasus120`), PKM scholarship screening (`StudiKasus220`) | `2` `.java` | [Report](week7/README.md) |
-| **Week 09** | Jobsheet 7 — Loops I | `for`, `while`, `do-while`, `break`/`continue`, SIAKAD grade classification & cafe POS loop | `7` `.java` | [Report](Week9/README.md) |
-| **Week 10** | Jobsheet 8 — Loops II | Nested loops, geometric star/triangle/rectangle matrices, multiplication grid, multi-store sales | `9` `.java` | [Report](week10/README.md) |
-| **Week 12** | Lab Sheet 9 — 1D Arrays | Array declaration, traversal, linear search, sorting, campus cafe menu & order summary | `14` `.java` | [Report](week12/README.md) |
-| **Week 13** | Jobsheet 11 — 2D Arrays | Matrix indexing, interactive cinema seat booking (`CinemaWithScanner20`), SIAKAD score matrix | `11` `.java` | [Report](week13/README.md) |
-| **Week 14** | Jobsheet 12 — Functions I | Static methods, parameters, return values, cuboid geometry, dynamic laundry & waste bank calculators | `13` `.java` | [Report](week14/README.md) |
-| **Week 15** | Jobsheet 15 — Mixed Synthesis | Combined 1D/2D arrays + modular methods (`Employee20`, `Internet20`, `StudentGrade20`) | `3` `.java` | [Report](week15/README.md) |
-| **Week 16** | Jobsheet 14 — Recursion | Base cases, stack unwinding, recursive even-number series & compounding stage discounts | `7` `.java` | [Report](week16/README.md) |
+| Semester | Directory | Focus / Coursework | Weekly Modules | Files | Status | Overview |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| **01** | [`Semester1/`](Semester1/) | **Dasar Pemrograman** *(Java SE)* | `week1` – `week16` (`14`) | `98` `.java` · `75` `.png` | `Complete` | [Open Semester 1](Semester1/README.md) |
+| **02** | [`Semester2/`](Semester2/) | Upcoming Semester 2 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester2/README.md) |
+| **03** | [`Semester3/`](Semester3/) | Upcoming Semester 3 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester3/README.md) |
+| **04** | [`Semester4/`](Semester4/) | Upcoming Semester 4 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester4/README.md) |
+| **05** | [`Semester5/`](Semester5/) | Upcoming Semester 5 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester5/README.md) |
+| **06** | [`Semester6/`](Semester6/) | Upcoming Semester 6 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester6/README.md) |
+| **07** | [`Semester7/`](Semester7/) | Upcoming Semester 7 Jobsheets | `week1/` ... | — | `Scheduled` | [Placeholder](Semester7/README.md) |
+| **08** | [`Semester8/`](Semester8/) | Upcoming Semester 8 / Final Archive | `week1/` ... | — | `Scheduled` | [Placeholder](Semester8/README.md) |
 
 ---
 
-## Visual Output Gallery
+## Repository Architecture
 
-Representative terminal runs captured directly from lab executions across the semester:
+```text
+ProgramingTask/
+├── README.md                  # Main multi-semester archive overview
+├── .gitignore                 # Excludes compiled bytecode (*.class, out/) & IDE state
+├── assets/                    # Animated SVG telemetry & roadmap visuals
+├── Semester1/                 # Dasar Pemrograman (Java SE · 14 weeks · 98 files)
+│   ├── README.md              # Full Semester 1 syllabus, module matrix & source index
+│   ├── assets/                # Semester 1 SVG visuals
+│   ├── week1/ .. week4/       # Foundations: I/O, variables, operators, quiz practice
+│   ├── week5/ .. week7/       # Control flow: branching, logical gates & case studies
+│   ├── week9/ .. week10/      # Iteration: loops & nested pattern matrices
+│   ├── week12/ .. week13/     # Data structures: 1D & 2D arrays
+│   └── week14/ .. week16/     # Modularization: static functions, synthesis & recursion
+├── Semester2/                 # Prepared for Semester 2 weekly jobsheets
+├── ...
+└── Semester8/                 # Prepared for Semester 8 weekly jobsheets
+```
+
+---
+
+## Semester 1 Highlights
+
+Representative terminal outputs captured from **Semester 1** lab executions — full documentation and all 98 source links are indexed in [`Semester1/README.md`](Semester1/README.md).
 
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img src="week10/images/Assignment2.png" alt="Nested Loop Multiplication Matrix" width="380" />
+      <img src="Semester1/week10/images/Assignment2.png" alt="Nested Loop Multiplication Matrix" width="380" />
       <br />
-      <sub><strong>Week 10 · Nested Iteration</strong> — <code>Assignment2.java</code> multiplication matrix &amp; sum</sub>
+      <sub><strong>Week 10 · Nested Iteration</strong> — <code>Assignment2.java</code> multiplication matrix</sub>
     </td>
     <td align="center" width="50%">
-      <img src="week12/images/T2.png" alt="Campus Cafe Menu and Order Summary" width="380" />
+      <img src="Semester1/week12/images/T2.png" alt="Campus Cafe Menu and Order Summary" width="380" />
       <br />
-      <sub><strong>Week 12 · 1D Array Search</strong> — <code>Assignment2.java</code> cafe search &amp; billing</sub>
+      <sub><strong>Week 12 · 1D Arrays</strong> — <code>Assignment2.java</code> cafe search &amp; billing</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="week13/images/P4M.png" alt="SIAKAD 2D Score Matrix" width="380" />
+      <img src="Semester1/week13/images/P4M.png" alt="SIAKAD 2D Score Matrix" width="380" />
       <br />
-      <sub><strong>Week 13 · 2D Matrix</strong> — <code>SIAKAD20Modif1.java</code> per-student &amp; course averages</sub>
+      <sub><strong>Week 13 · 2D Matrix</strong> — <code>SIAKAD20Modif1.java</code> student &amp; course averages</sub>
     </td>
     <td align="center" width="50%">
-      <img src="week14/images/T3a.png" alt="Dynamic Laundry Summary" width="380" />
+      <img src="Semester1/week14/images/T3a.png" alt="Dynamic Laundry Summary" width="380" />
       <br />
-      <sub><strong>Week 14 · Modular Functions</strong> — <code>LaundrySummaryDynamic20.java</code> revenue report</sub>
+      <sub><strong>Week 14 · Static Functions</strong> — <code>LaundrySummaryDynamic20.java</code> revenue report</sub>
     </td>
   </tr>
 </table>
@@ -91,94 +109,21 @@ Representative terminal runs captured directly from lab executions across the se
   <img src="assets/divider.svg" alt="" width="100%" />
 </div>
 
-## Complete Source Index
+## Quick Start (Compile & Run)
 
-Browse every Java class in the repository, grouped by curriculum phase.
-
-<details>
-<summary><strong>Phase I — Control Flow &amp; Case Studies (Week 05 – 07 · 14 files)</strong></summary>
-<br />
-
-- **Week 05** — [`Week5/README.md`](Week5/README.md) *(default package)*
-  - [`PemilihanIf20.java`](Week5/PemilihanIf20.java) · [`PemilihanElif20.java`](Week5/PemilihanElif20.java) · [`PemilihanIfTernary20.java`](Week5/PemilihanIfTernary20.java) · [`PemilihanSwitch20.java`](Week5/PemilihanSwitch20.java)
-  - [`Tugas2Pemilihan20.java`](Week5/Tugas2Pemilihan20.java) · [`TugasAntrean20.java`](Week5/TugasAntrean20.java) · [`TugasParkir20.java`](Week5/TugasParkir20.java)
-- **Week 06** — [`Week6/README.md`](Week6/README.md) *(`package week6`)*
-  - [`LogicalOperatorWifi20.java`](Week6/LogicalOperatorWifi20.java) · [`NestedLabAccess20.java`](Week6/NestedLabAccess20.java) · [`NestedThesisExamAttendance20.java`](Week6/NestedThesisExamAttendance20.java)
-  - [`Task1Jobsheet6.java`](Week6/Task1Jobsheet6.java) · [`Task2AssistantSelection20.java`](Week6/Task2AssistantSelection20.java)
-- **Week 07** — [`week7/README.md`](week7/README.md) *(`package week7`)*
-  - [`StudiKasus120.java`](week7/StudiKasus120.java) · [`StudiKasus220.java`](week7/StudiKasus220.java)
-
-</details>
-
-<details>
-<summary><strong>Phase II — Iteration &amp; Nested Loops (Week 09 – 10 · 16 files)</strong></summary>
-<br />
-
-- **Week 09** — [`Week9/README.md`](Week9/README.md) *(`package Week9`)*
-  - [`SiakadFor20.java`](Week9/SiakadFor20.java) · [`SiakadFor20Modifed.java`](Week9/SiakadFor20Modifed.java) · [`SiakadWhile20.java`](Week9/SiakadWhile20.java) · [`SiakadWhile20Modifed.java`](Week9/SiakadWhile20Modifed.java)
-  - [`CafeDoWhile20.java`](Week9/CafeDoWhile20.java) · [`Assignment1.java`](Week9/Assignment1.java) · [`Assignment2.java`](Week9/Assignment2.java)
-- **Week 10** — [`week10/README.md`](week10/README.md) *(`package week10`)*
-  - [`Star20.java`](week10/Star20.java) · [`Rectangle20.java`](week10/Rectangle20.java) · [`Rectangle20Modifed.java`](week10/Rectangle20Modifed.java) · [`Triangle20.java`](week10/Triangle20.java) · [`Triangle20Modifed.java`](week10/Triangle20Modifed.java)
-  - [`GroupScore20.java`](week10/GroupScore20.java) · [`Assignment1.java`](week10/Assignment1.java) · [`Assignment2.java`](week10/Assignment2.java) · [`Assignment3.java`](week10/Assignment3.java)
-
-</details>
-
-<details>
-<summary><strong>Phase III — 1D &amp; 2D Arrays (Week 12 – 13 · 25 files)</strong></summary>
-<br />
-
-- **Week 12** — [`week12/README.md`](week12/README.md) *(`package week12`)*
-  - [`NumberArray20.java`](week12/NumberArray20.java) · [`NumberArray20Modifed.java`](week12/NumberArray20Modifed.java) · [`ScoreArray20.java`](week12/ScoreArray20.java) · [`ScoreArray20Modif1.java`](week12/ScoreArray20Modif1.java) · [`ScoreArray20Modif2.java`](week12/ScoreArray20Modif2.java)
-  - [`AverageScoreArray20.java`](week12/AverageScoreArray20.java) · [`AverageScoreArray20Modif.java`](week12/AverageScoreArray20Modif.java) · [`ScoreSearch20.java`](week12/ScoreSearch20.java) · [`ScoreSearch20Modif.java`](week12/ScoreSearch20Modif.java) · [`ScoreSearch20Modif2.java`](week12/ScoreSearch20Modif2.java)
-  - [`ScoreSort20.java`](week12/ScoreSort20.java) · [`ScoreSort20Modif.java`](week12/ScoreSort20Modif.java) · [`Assignment1.java`](week12/Assignment1.java) · [`Assignment2.java`](week12/Assignment2.java)
-- **Week 13** — [`week13/README.md`](week13/README.md) *(`package week13`)*
-  - [`Cinema20.java`](week13/Cinema20.java) · [`Cinema20Modif1.java`](week13/Cinema20Modif1.java) · [`Cinema20Modif2.java`](week13/Cinema20Modif2.java) · [`Cinema20Modif3.java`](week13/Cinema20Modif3.java) · [`Cinema20Modif4.java`](week13/Cinema20Modif4.java)
-  - [`CinemaWithScanner20.java`](week13/CinemaWithScanner20.java) · [`CinemaWithScanner20Modif1.java`](week13/CinemaWithScanner20Modif1.java) · [`Numbers20.java`](week13/Numbers20.java)
-  - [`SIAKAD20.java`](week13/SIAKAD20.java) · [`SIAKAD20Modif1.java`](week13/SIAKAD20Modif1.java) · [`Assignment1.java`](week13/Assignment1.java)
-
-</details>
-
-<details>
-<summary><strong>Phase IV — Static Functions, Synthesis &amp; Recursion (Week 14 – 16 · 23 files)</strong></summary>
-<br />
-
-- **Week 14** — [`week14/README.md`](week14/README.md) *(`package week14`)*
-  - [`Ex1Cafe20.java`](week14/Ex1Cafe20.java) · [`Ex2Cafe20.java`](week14/Ex2Cafe20.java) · [`Ex3Cafe20.java`](week14/Ex3Cafe20.java) · [`Ex3Q3Cafe20.java`](week14/Ex3Q3Cafe20.java) · [`CafeVisitors20.java`](week14/CafeVisitors20.java)
-  - [`CuboidCalculator20.java`](week14/CuboidCalculator20.java) · [`CuboidCalculatorFunction20.java`](week14/CuboidCalculatorFunction20.java) · [`CuboidSurface20.java`](week14/CuboidSurface20.java) · [`CubePyramid20.java`](week14/CubePyramid20.java)
-  - [`FunctionTrace20.java`](week14/FunctionTrace20.java) · [`LaundrySummary20.java`](week14/LaundrySummary20.java) · [`LaundrySummaryDynamic20.java`](week14/LaundrySummaryDynamic20.java) · [`WasteBank20.java`](week14/WasteBank20.java)
-- **Week 15** — [`week15/README.md`](week15/README.md) *(`package week15`)*
-  - [`Employee20.java`](week15/Employee20.java) · [`Internet20.java`](week15/Internet20.java) · [`StudentGrade20.java`](week15/StudentGrade20.java)
-- **Week 16** — [`week16/README.md`](week16/README.md) *(`package week16`)*
-  - [`Experiment1Q2.java`](week16/Experiment1Q2.java) · [`Experiment1Q4Error.java`](week16/Experiment1Q4Error.java) · [`Experiment1Q4Fixed.java`](week16/Experiment1Q4Fixed.java) · [`Experiment2Modification.java`](week16/Experiment2Modification.java) · [`Experiment3Modification.java`](week16/Experiment3Modification.java)
-  - [`Assignment1.java`](week16/Assignment1.java) · [`Assignment2.java`](week16/Assignment2.java)
-
-</details>
-
----
-
-## Run Locally
-
-Requires **JDK 17+** (or any modern Java SE compiler). Clone the repository and run any lab directly from the root directory:
+Requires **JDK 17+** (verified on JDK 26). Every week module in `Semester1/` declares a consistent lowercase `package weekN;` so all programs compile cleanly from the semester directory:
 
 ```bash
 git clone https://github.com/zenivish/ProgramingTask.git
-cd ProgramingTask
+cd ProgramingTask/Semester1
+
+# Compile a single module (e.g., Week 16 recursion)
+javac -d out week16/*.java
+java -cp out week16.Assignment2
+
+# Or compile all 98 Semester 1 programs at once
+javac -d out week1/*.java week2/*.java week3/*.java week4/*.java week5/*.java week6/*.java week7/*.java week9/*.java week10/*.java week12/*.java week13/*.java week14/*.java week15/*.java week16/*.java
 ```
-
-**Packaged modules (`week7`, `Week9`, `week10`–`week16`):**
-
-```bash
-# Example: Week 16 recursive series
-javac -d out week16/Assignment1.java
-java -cp out week16.Assignment1
-```
-
-> **Note:** `Week5` uses the default package (no `package` declaration), and `Week6` declares `package week6;` inside the `Week6/` directory. Compile `Week5` directly inside `Week5/`, and compile `Week6` using `-d out` from the root:
->
-> ```bash
-> javac -d out Week5/PemilihanIf20.java && java -cp out PemilihanIf20
-> javac -d out Week6/Task2AssistantSelection20.java && java -cp out week6.Task2AssistantSelection20
-> ```
 
 <br />
 
