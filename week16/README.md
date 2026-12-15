@@ -73,50 +73,14 @@ The program prints `2` (the recursive function called with `n = 2`, so `2 * 1 = 
     * **Recursion Call:** `return (n * factorialRecursive(n - 1));`. Its purpose is to **break the problem into a smaller one** (`n!` becomes `n * (n-1)!`). Because the argument decreases by 1 on every call, it always moves toward the base case.
 
 * **Question 2:** Run the program with n = 0, 1, and 5. Compare the results of `factorialRecursive()` and `factorialIterative()`. Explain the difference in the execution flow of the two functions.
-  * **Answer:** Both functions give **the same results** for every input. To run them with these inputs I used a small test program, `Experiment1Q2.java`, that reads `n` from the keyboard and prints both results.
-
-    File: `Experiment1Q2.java`
-
-    ```java
-    package week16;
-    import java.util.Scanner;
-
-    public class Experiment1Q2 {
-        static int factorialRecursive(int n) {
-            if (n == 0) {
-                return (1);
-            } else {
-                return (n * factorialRecursive(n - 1));
-            }
-        }
-
-        static int factorialIterative(int n) {
-            int factor = 1;
-            for (int i = n; i >= 1; i--) {
-                factor = factor * i;
-            }
-            return factor;
-        }
-
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            System.out.print("Enter n: ");
-            int n = sc.nextInt();
-            System.out.println("factorialRecursive(" + n + ") = " + factorialRecursive(n));
-            System.out.println("factorialIterative(" + n + ") = " + factorialIterative(n));
-        }
-    }
-    ```
+  * **Answer:** Both functions give **the same results** for every input. I ran them with the test program `Experiment1Modification.java` (section 2.1.4), which reads `n` and prints both results:
 
     | n | `factorialRecursive(n)` | `factorialIterative(n)` |
     | :---: | :---: | :---: |
     | 0 | 1 | 1 |
     | 1 | 1 | 1 |
+    | 4 | 24 | 24 |
     | 5 | 120 | 120 |
-
-    ![Output n = 0](images/P1_Q2_n0.png)
-    ![Output n = 1](images/P1_Q2_n1.png)
-    ![Output n = 5](images/P1_Q2_n5.png)
 
     The execution flow is different. The **recursive** function calls itself, so for `n = 5` there are **6 calls** (`n = 5, 4, 3, 2, 1, 0`). Each call has to wait on the call stack, because its multiplication (`n * ...`) can only be done after the deeper call returns, so the multiplications happen in reverse order while the calls return. For `n = 0` it reaches the base case immediately. The **iterative** function is called only **once**: it uses one variable, `factor`, and a `for` loop that multiplies it by `i` from `n` down to `1` (5 iterations for `n = 5`). It needs no extra stack frames, and for `n = 0` the loop condition `i >= 1` is false from the start, so it simply returns the initial value `1`.
 
@@ -142,62 +106,61 @@ The program prints `2` (the recursive function called with `n = 2`, so `2 * 1 = 
     return 4 * 6 = 24
     ```
 
-    Running `Experiment1Q2.java` with `n = 4` prints `factorialRecursive(4) = 24`, which matches my trace.
-
-    ![Output n = 4](images/P1_Q3.png)
+    Running `Experiment1Modification.java` with `n = 4` prints `Recursive: 24`, which matches my trace (see the table in Question 2).
 
 * **Question 4:** Change the Recursion Call from `factorialRecursive(n-1)` to `factorialRecursive(n+1)`, then run the program with n = 5. Explain why a `StackOverflowError` occurs, and fix the program code.
-  * **Answer:** The program throws **`java.lang.StackOverflowError`**.
-
-    File: `Experiment1Q4Error.java`
+  * **Answer:** I temporarily changed the recursion call in `Experiment1Modification.java` as follows:
 
     ```java
-    package week16;
-
-    public class Experiment1Q4Error {
-        static int factorialRecursive(int n) {
-            if (n == 0) {
-                return (1);
-            } else {
-                return (n * factorialRecursive(n + 1));
-            }
-        }
-
-        public static void main(String[] args) {
-            System.out.println(factorialRecursive(5));
+    static int factorialRecursive(int n) {
+        if (n == 0) {
+            return (1);
+        } else {
+            return (n * factorialRecursive(n + 1));
         }
     }
     ```
 
-    ![Output with n+1 (error)](images/P1_Q4_Error.png)
+    Running it with `n = 5` throws **`java.lang.StackOverflowError`**.
 
     The error occurs because with `n + 1` the argument becomes `5, 6, 7, 8, ...`, so it moves **away** from the base case `n == 0` and never reaches it. The recursion has no end, and every call adds a new stack frame to the call stack that is never removed. When the memory of the stack is full, the JVM throws `StackOverflowError`.
 
-    The fix is to change the recursion call back to `factorialRecursive(n - 1)`, so the argument decreases until it reaches the base case:
+    The fix is to change the recursion call back to `factorialRecursive(n - 1)`, so the argument decreases until it reaches the base case. After the fix, the program prints `120` again for `n = 5`.
 
-    File: `Experiment1Q4Fixed.java`
+#### 2.1.4 Test Program Code
 
-    ```java
-    package week16;
+File: `Experiment1Modification.java`
 
-    public class Experiment1Q4Fixed {
-        static int factorialRecursive(int n) {
-            if (n == 0) {
-                return (1);
-            } else {
-                return (n * factorialRecursive(n - 1));
-            }
-        }
+```java
+package week16;
+import java.util.Scanner;
 
-        public static void main(String[] args) {
-            System.out.println(factorialRecursive(5));
+public class Experiment1Modification {
+    static int factorialRecursive(int n) {
+        if (n == 0) {
+            return (1);
+        } else {
+            return (n * factorialRecursive(n - 1));
         }
     }
-    ```
 
-    The fixed program prints `120`.
+    static int factorialIterative(int n) {
+        int factor = 1;
+        for (int i = n; i >= 1; i--) {
+            factor = factor * i;
+        }
+        return factor;
+    }
 
-    ![Output after the fix](images/P1_Q4_Fixed.png)
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+        System.out.println("Recursive: " + factorialRecursive(n));
+        System.out.println("Iterative: " + factorialIterative(n));
+    }
+}
+```
 
 ---
 
@@ -237,9 +200,7 @@ public class Experiment2 {
 
 #### 2.2.2 Running Result / Screenshot
 
-Running the program with `Number to calculate: 2` and `Exponent: 5` prints `32`.
-
-![Output of Experiment 2](images/P2.png)
+Running the program with `Number to calculate: 2` and `Exponent: 5` prints `32`. The same result is also visible in the screenshot of the modified program in section 2.2.3.
 
 #### 2.2.3 Answers to the Questions
 
@@ -251,29 +212,28 @@ Running the program with `Number to calculate: 2` and `Exponent: 5` prints `32`.
     For `calculatePower(2, 5)` there are 6 calls (`y = 5, 4, 3, 2, 1, 0`), and the calls stop at `y = 0`.
 
 * **Question 2:** Predict the results of the calls `calculatePower(5,0)` and `calculatePower(0,5)`, then run the program to check your answers. Explain the results.
-  * **Answer:** My predictions were **`calculatePower(5,0) = 1`** and **`calculatePower(0,5) = 0`**. The program confirms both.
+  * **Answer:** My predictions were **`calculatePower(5,0) = 1`** and **`calculatePower(0,5) = 0`**. Running the program confirms both:
 
     | Call | Input (number, exponent) | Output |
     | :--- | :---: | :---: |
     | `calculatePower(5,0)` | `5`, `0` | `1` |
     | `calculatePower(0,5)` | `0`, `5` | `0` |
 
-    ![Output calculatePower(5,0)](images/P2_Q2a.png)
-    ![Output calculatePower(0,5)](images/P2_Q2b.png)
-
     For `calculatePower(5,0)`, `y == 0` is true from the first call, so the base case returns `1` immediately. For `calculatePower(0,5)`, the calls expand to `0 * 0 * 0 * 0 * 0 * 1`, and since every factor is 0 the final result is `0`.
 
 * **Question 3:** Add program code to print the power calculation series. Example: `calculatePower(2,5)` prints 2x2x2x2x2x1 = 32.
-  * **Answer:** I added a recursive function `powerSeries()` that builds the series as a `String` with the same base case and recursion call structure as `calculatePower()`. The program prints the series followed by the result (the code is in section 2.2.4 below). For `2` and `5` the output is `2x2x2x2x2x1 = 32`.
+  * **Answer:** I added a recursive function `powerSeries()` that builds the series as a `String` with the same base case and recursion call structure as `calculatePower()`. The program prints the series followed by the result (the code is in section 2.2.4). For `2` and `5` the output is `Recursive: 2x2x2x2x2x1 = 32`.
 
 * **Question 4:** Create a function `calculatePowerIterative()` for comparison. Test both functions using the same input and compare the results.
-  * **Answer:** I created `calculatePowerIterative()` using a `for` loop that multiplies `result` by `x` a total of `y` times (the code is in section 2.2.4 below). Testing both functions with the same inputs gives the same results:
+  * **Answer:** I created `calculatePowerIterative()` using a `for` loop that multiplies `result` by `x` a total of `y` times (the code is in section 2.2.4). Testing both functions with the same inputs gives the same results:
 
     | Input (number, exponent) | Recursive | Iterative | Same? |
     | :---: | :---: | :---: | :---: |
     | `2`, `5` | 32 | 32 | Yes |
     | `5`, `0` | 1 | 1 | Yes |
     | `0`, `5` | 0 | 0 | Yes |
+
+    ![Output of Experiment 2 modification](images/P2M.png)
 
     The result is the same, but the flow is different: the recursive version makes `y + 1` calls and keeps them on the call stack, while the iterative version uses a single call with `y` loop iterations.
 
@@ -294,7 +254,7 @@ public class Experiment2Modification {
         }
     }
 
-    // Builds the power series, e.g. x = 2, y = 5 -> "2x2x2x2x2x1"
+    // Builds the power series as text, e.g. x = 2, y = 5 -> "2x2x2x2x2x1"
     static String powerSeries(int x, int y) {
         if (y == 0) {
             return "1";
@@ -313,25 +273,16 @@ public class Experiment2Modification {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         System.out.print("Number to calculate: ");
         int number = sc.nextInt();
         System.out.print("Exponent: ");
         int exponent = sc.nextInt();
 
-        int recursiveResult = calculatePower(number, exponent);
-        int iterativeResult = calculatePowerIterative(number, exponent);
-
-        System.out.println("Recursive : " + powerSeries(number, exponent) + " = " + recursiveResult);
-        System.out.println("Iterative : " + iterativeResult);
-        System.out.println("Same result? " + (recursiveResult == iterativeResult));
+        System.out.println("Recursive: " + powerSeries(number, exponent) + " = " + calculatePower(number, exponent));
+        System.out.println("Iterative: " + calculatePowerIterative(number, exponent));
     }
 }
 ```
-
-#### 2.2.5 Running Result / Screenshot of the Modification
-
-![Output of Experiment 2 modification](images/P2M.png)
 
 ---
 
@@ -373,8 +324,6 @@ public class Experiment3 {
 
 Running the program with an initial balance of `100000` and a duration of `3` years prints `136763.10000000003`.
 
-![Output of Experiment 3](images/P3.png)
-
 #### 2.3.3 Answers to the Questions
 
 * **Question 1:** In Experiment3, point out the Base Case and the Recursion Call in the `calculateProfit()` function, and explain the purpose of each.
@@ -402,7 +351,7 @@ Running the program with an initial balance of `100000` and a duration of `3` ye
     return 1.11 * 123210 = 136763.1
     ```
 
-    The manual result is **136763.1**. The program prints `136763.10000000003` (see the screenshot in section 2.3.2). The tiny difference at the end comes from the way `double` stores decimal numbers like `1.11` in binary, which cannot be represented exactly, so the value is the same for practical purposes.
+    The manual result is **136763.1**. The program prints `136763.10000000003` (see section 2.3.2). The tiny difference at the end comes from the way `double` stores decimal numbers like `1.11` in binary, which cannot be represented exactly, so the value is the same for practical purposes.
 
 * **Question 3:** Predict the results of the calls `calculateProfit(100000,0)` and `calculateProfit(100000,1)`, then verify them by running the program.
   * **Answer:** My predictions were **`100000`** for `calculateProfit(100000,0)` (the base case returns the balance directly) and **`111000`** for `calculateProfit(100000,1)` (`1.11 * 100000`). The program shows:
@@ -412,21 +361,17 @@ Running the program with an initial balance of `100000` and a duration of `3` ye
     | `calculateProfit(100000,0)` | `100000`, `0` | `100000.0` |
     | `calculateProfit(100000,1)` | `100000`, `1` | `111000.00000000001` |
 
-    ![Output calculateProfit(100000,0)](images/P3_Q3a.png)
-    ![Output calculateProfit(100000,1)](images/P3_Q3b.png)
-
     The values match my predictions. They are shown as `100000.0` because the return type is `double`, and `111000.00000000001` has the same floating-point rounding detail as in the previous question.
 
 * **Question 4:** Modify the `calculateProfit()` function so that the profit percentage becomes an additional parameter. Test the program with an initial balance of Rp100,000, profit percentages of 5% and 10%, and an investment duration of 3 years. Compare the results.
-  * **Answer:** I added a third parameter, `profitPercent`, and replaced the fixed `1.11` with `(1 + profitPercent / 100)` (the code is in section 2.3.4 below). The test results are:
+  * **Answer:** I added a third parameter, `profitPercent`, and replaced the fixed `1.11` with `(1 + profitPercent / 100)`. The `main` function calls it once with 5 and once with 10 (the code is in section 2.3.4). The test results are:
 
     | Initial balance | Profit percentage | Duration | Final balance |
     | :---: | :---: | :---: | :---: |
     | Rp100,000 | 5% | 3 years | Rp115,762.5 |
     | Rp100,000 | 10% | 3 years | Rp133,100 (printed as `133100.00000000003`) |
 
-    ![Output with 5%](images/P3M_5.png)
-    ![Output with 10%](images/P3M_10.png)
+    ![Output of Experiment 3 modification](images/P3M.png)
 
     Doubling the percentage from 5% to 10% gives a total profit of Rp33,100 instead of Rp15,762.5, about **2.1 times** as much, not exactly 2 times. This happens because the profit is compounded: each year's profit is calculated from a balance that already includes the previous profits.
 
@@ -451,13 +396,11 @@ public class Experiment3Modification {
         Scanner sc = new Scanner(System.in);
         System.out.print("Initial balance amount: ");
         double initialBalance = sc.nextDouble();
-        System.out.print("Profit percentage (%): ");
-        double profitPercent = sc.nextDouble();
         System.out.print("Investment duration (years): ");
         int years = sc.nextInt();
 
-        System.out.println("Balance after " + years + " years with " + profitPercent + "% profit: ");
-        System.out.println(calculateProfit(initialBalance, years, profitPercent));
+        System.out.println("Profit 5%  : " + calculateProfit(initialBalance, years, 5));
+        System.out.println("Profit 10% : " + calculateProfit(initialBalance, years, 10));
     }
 }
 ```
@@ -473,7 +416,7 @@ The following assignments were completed in this jobsheet:
 
 ### 3.1 Assignment 1: Sum of the First N Even Numbers
 
-My attendance number is 20 (an even number), so the program calculates the sum of the first N even numbers (2 + 4 + 6 + 8 + ...). The recursive function `sumEvenRecursive()` has the base case `n == 0` (returns 0), and in the recursion call it first calls itself with `n - 1`, then adds the term `2 * n`. The terms are printed while the calls return, so the series appears in ascending order. The iterative function `sumEvenIterative()` does the same with a `for` loop from 1 to N. For `N = 5`, both functions print `2 + 4 + 6 + 8 + 10 = 30`, so the results are the same.
+My attendance number is 20 (an even number), so the program calculates the sum of the first N even numbers (2 + 4 + 6 + 8 + ...). The recursive function `sumEvenRecursive()` has the base case `n == 0` (returns 0), and in the recursion call it first calls itself with `n - 1`, then prints and adds the term `2 * n`. Because the terms are printed after the deeper call returns, the series appears in ascending order. The iterative function `sumEvenIterative()` does the same with a `for` loop from 1 to N. For `N = 5`, both functions print `2 + 4 + 6 + 8 + 10 = 30`, so the results are the same.
 
 File: `Assignment1.java`
 
@@ -481,32 +424,23 @@ File: `Assignment1.java`
 package week16;
 import java.util.Scanner;
 
-// Attendance number 20 (even) -> sum of the first N even numbers (2 + 4 + 6 + 8 + ...)
+// Attendance number 20 (even): sum of the first N even numbers (2 + 4 + 6 + 8 + ...)
 public class Assignment1 {
-    // Recursive: prints each term while the calls return (substitution phase) and returns the total
     static int sumEvenRecursive(int n) {
         if (n == 0) {
             return (0);
         } else {
             int sum = sumEvenRecursive(n - 1);
-            int term = 2 * n;
-            if (n > 1) {
-                System.out.print(" + ");
-            }
-            System.out.print(term);
-            return (sum + term);
+            System.out.print((n > 1 ? " + " : "") + 2 * n);
+            return (sum + 2 * n);
         }
     }
 
     static int sumEvenIterative(int n) {
         int sum = 0;
         for (int i = 1; i <= n; i++) {
-            int term = 2 * i;
-            if (i > 1) {
-                System.out.print(" + ");
-            }
-            System.out.print(term);
-            sum = sum + term;
+            System.out.print((i > 1 ? " + " : "") + 2 * i);
+            sum = sum + 2 * i;
         }
         return sum;
     }
@@ -518,13 +452,11 @@ public class Assignment1 {
 
         System.out.println();
         System.out.println("Recursive:");
-        int recursiveTotal = sumEvenRecursive(n);
-        System.out.println(" = " + recursiveTotal);
+        System.out.println(" = " + sumEvenRecursive(n));
 
         System.out.println();
         System.out.println("Iterative:");
-        int iterativeTotal = sumEvenIterative(n);
-        System.out.println(" = " + iterativeTotal);
+        System.out.println(" = " + sumEvenIterative(n));
     }
 }
 ```

@@ -1,7 +1,7 @@
 package week16;
 import java.util.Scanner;
 
-public class Experiment1Q2 {
+public class Experiment1Modification {
     static int factorialRecursive(int n) {
         if (n == 0) {
             return (1);
@@ -22,7 +22,7 @@ public class Experiment1Q2 {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter n: ");
         int n = sc.nextInt();
-        System.out.println("factorialRecursive(" + n + ") = " + factorialRecursive(n));
-        System.out.println("factorialIterative(" + n + ") = " + factorialIterative(n));
+        System.out.println("Recursive: " + factorialRecursive(n));
+        System.out.println("Iterative: " + factorialIterative(n));
     }
 }

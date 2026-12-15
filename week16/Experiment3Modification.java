@@ -14,12 +14,10 @@ public class Experiment3Modification {
         Scanner sc = new Scanner(System.in);
         System.out.print("Initial balance amount: ");
         double initialBalance = sc.nextDouble();
-        System.out.print("Profit percentage (%): ");
-        double profitPercent = sc.nextDouble();
         System.out.print("Investment duration (years): ");
         int years = sc.nextInt();
 
-        System.out.println("Balance after " + years + " years with " + profitPercent + "% profit: ");
-        System.out.println(calculateProfit(initialBalance, years, profitPercent));
+        System.out.println("Profit 5%  : " + calculateProfit(initialBalance, years, 5));
+        System.out.println("Profit 10% : " + calculateProfit(initialBalance, years, 10));
     }
 }
