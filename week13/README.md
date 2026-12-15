@@ -33,8 +33,8 @@ package week13;
 
 public class Cinema20 {
     public static void main(String[] args) {
+        
         String[][] audience = new String[4][2];
-
         audience[0][0] = "Amin";
         audience[0][1] = "Bena";
         audience[1][0] = "Candra";
@@ -55,41 +55,40 @@ public class Cinema20 {
 
 #### 2.1.2 Program Output / Screenshot
 
-The following is the program output after execution:
+The program prints the number of rows (`4`) followed by the four rows of names.
 
-**[Insert Experiment 1 Output Screenshot Here]**
+![Output Experiment 1](images/P1.png)
 
 #### 2.1.3 Answers to Questions / Reflection Questions
 
 * **Question 1:** Must the elements of an array be filled in order, starting from index 0? Explain!
-  * **Answer:** No. Array elements can be filled in any order as long as the index is valid. For example, `audience[2][1]` can be filled before `audience[0][0]`. Java accesses each element using its index, not the order in which it is filled.
+  * **Answer:** **No.** Array elements can be filled in any order as long as the index is valid. For example, `audience[2][1]` can be filled before `audience[0][0]`. Java accesses each element by its index, not by the order in which it was filled.
 
 * **Question 2:** Temporarily comment out `audience[3][1] = "Hana";`, then compile and run again. What is printed for row 4 now? Explain using the default values of arrays.
-  * **Answer:** Row 4 displays `Gisel` followed by `null`. The default value of an element in a `String` array is `null`. Because the element at index `[3][1]` is not assigned a value, Java keeps its default value.
+  * **Answer:** Row 4 prints **`Gisel 	 null`**. The default value of an element in a `String` array is `null`. Because `audience[3][1]` is never assigned, it keeps this default value.
 
 * **Question 3:** Why is it important to fill every element before the array is displayed?
-  * **Answer:** It is important to assign values to every element so the displayed data is complete and meaningful. If an element is not assigned, Java displays its default value, which is `null` for a `String` array.
+  * **Answer:** Every element should be assigned so the displayed data is complete and meaningful. An unassigned element is displayed as its default value, which is `null` for a `String` array, and this can also cause a `NullPointerException` if the program calls a method on that element.
 
 * **Question 4:** Explain the purpose of `audience.length` and `audience[0].length`!
-  * **Answer:** `audience.length` returns the number of rows in the array, which is 4. Meanwhile, `audience[0].length` returns the number of elements in the first row, which is 2. The length of each row can be accessed using its own index, such as `audience[1].length`.
+  * **Answer:** `audience.length` returns the number of rows, which is **4**. `audience[0].length` returns the number of elements in the first row, which is **2**. Each row is itself an array, so every row has its own length, such as `audience[1].length`.
 
 * **Question 5:** Do `audience[0].length`, `audience[1].length`, `audience[2].length`, and `audience[3].length` have the same value? Why?
-  * **Answer:** Yes. They all have the value 2 because the array was created with 4 rows and 2 columns. Every row contains two elements.
+  * **Answer:** Yes, all of them are **2**. The array was created with `new String[4][2]`, so every row is created with 2 columns.
 
 * **Question 6:** Modify the code to display the length of every row using a `for` loop.
-  * **Answer:** The following code displays the length of every row:
+  * **Answer:** The following code (from `Cinema20Modif1.java`) displays the length of every row:
 
 ```java
-for (int i = 0; i < audience.length; i++) {
-    System.out.println("Length of row " + (i + 1) + ": "
-            + audience[i].length);
+for(int i  = 0; i < audience.length; i++) {
+    System.out.println("Length of row " + (i + 1) + " : " + audience[i].length);
 }
 ```
 
-  * The output shows that each row has 2 elements.
+  * The output shows `Length of row 1 : 2` up to `Length of row 4 : 2`.
 
 * **Question 7:** Modify the code to display the length of every row using a `foreach` loop.
-  * **Answer:** The following code uses a `foreach` loop:
+  * **Answer:** The following code (from `Cinema20Modif2.java`) uses a `foreach` loop:
 
 ```java
 for (String[] rowAudience : audience) {
@@ -97,14 +96,13 @@ for (String[] rowAudience : audience) {
 }
 ```
 
-  * The loop takes each row from `audience` and displays its length. Each row has 2 elements.
+  * The loop takes each row (a `String[]`) from `audience` and prints its length. Each row has 2 elements.
 
 * **Question 8:** Add code to display the names in row 3 (index 2) using a `for` loop.
-  * **Answer:** The code below displays the names in the third row:
+  * **Answer:** The following code (from `Cinema20Modif2.java`) displays the names in the third row:
 
 ```java
 System.out.println("Audience in row 3: ");
-
 for (int i = 0; i < audience[2].length; i++) {
     System.out.println(audience[2][i]);
 }
@@ -113,64 +111,62 @@ for (int i = 0; i < audience[2].length; i++) {
   * The output is `Eka` and `Farhan`.
 
 * **Question 9:** Modify the code in Question 8 to use a `foreach` loop.
-  * **Answer:** The code can be written as follows:
+  * **Answer:** The following code (from `Cinema20Modif3.java`) uses a `foreach` loop:
 
 ```java
 System.out.println("Audience in row 3: ");
-
 for (String name : audience[2]) {
     System.out.println(name);
 }
 ```
 
-  * The result is the same as the previous question. The `foreach` loop directly takes each name from the third row.
+  * The result is the same as in Question 8. The `foreach` loop takes each name from `audience[2]` directly, without an index.
 
 * **Question 10:** Modify the code in Question 9 to display the audience of every row. Use `String.join()`.
-  * **Answer:** The following code displays all audience names by row:
+  * **Answer:** The following code (from `Cinema20Modif4.java`) displays all audience names by row:
 
 ```java
 for (int i = 0; i < audience.length; i++) {
-    System.out.println("Audience in row " + (i + 1) + ": "
-            + String.join(", ", audience[i]));
+    System.out.println("Audience in row " + (i + 1) + ": " + String.join(", ",audience[i]));
 }
 ```
 
-  * `String.join()` combines the names in one row into a single string separated by a comma and a space.
+  * The output is `Audience in row 1: Amin, Bena` up to `Audience in row 4: Gisel, Hana`. `String.join()` combines the names in one row into a single string separated by a comma and a space.
 
 * **Question 11:** What are the advantages and disadvantages of a `foreach` loop compared to a `for` loop?
-  * **Answer:** A `foreach` loop has simpler syntax and makes it easier to read when every element needs to be accessed. However, it does not directly provide the index of an element and is less suitable when the program needs to change elements using their indices. A normal `for` loop provides more control over the index.
+  * **Answer:** A `foreach` loop has simpler syntax and is easier to read when every element only needs to be read. However, it does not provide the index of an element, so it is less suitable when the program needs the index or needs to change elements by position. A normal `for` loop gives full control over the index, the start, the end, and the step.
 
 * **Question 12:** What is the maximum row index of the array `audience`? Where does this value come from?
-  * **Answer:** The maximum row index is 3. The array has 4 rows, and Java array indices start from 0. Therefore, the maximum index is `audience.length - 1`, or `4 - 1 = 3`.
+  * **Answer:** The maximum row index is **3**. The array has 4 rows and Java indices start from 0, so the maximum index is `audience.length - 1 = 4 - 1 = 3`. Accessing `audience[4]` throws `ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4`.
 
 * **Question 13:** What is the maximum column index of the array `audience`? Is it the same for every row?
-  * **Answer:** The maximum column index is 1 because each row has 2 columns. It is the same for every row in this array because all rows have the same length. In a jagged array, the maximum column index can be different for each row.
+  * **Answer:** The maximum column index is **1**, because each row has 2 columns. It is the same for every row here because all rows have the same length. In a jagged array, the maximum column index can differ for each row, so it should be read from `array[i].length - 1`.
 
 * **Question 14:** What does `String.join()` do? Explain the parameters it receives.
-  * **Answer:** `String.join()` combines several strings into one string. Its first parameter is the delimiter or separator, while the next parameter contains the strings to be combined. In this program, `", "` is used as the separator and `audience[i]` provides the names in a row.
+  * **Answer:** `String.join()` combines several strings into one string. Its first parameter is the delimiter (separator), and the next parameter is the group of strings to be combined (an array or several strings). In this program, `", "` is the delimiter and `audience[i]` provides the names in row `i`.
 
 #### 2.1.4 Discussion Questions
 
 * **Question 1:** What happens if `audience[1] = null;` is executed and then `audience[1].length` is called? Compare it with `audience[1][0] = null;`.
-  * **Answer:** If `audience[1] = null` is executed, the second row no longer refers to an array. Calling `audience[1].length` causes a `NullPointerException`. In contrast, `audience[1][0] = null` only assigns `null` to the first element of the second row. The row itself still exists and its length can still be accessed.
+  * **Answer:** After `audience[1] = null;`, the second row no longer refers to an array, so calling `audience[1].length` throws **`NullPointerException`**. In contrast, `audience[1][0] = null;` only sets the first element of the second row to `null`. The row still exists, and `audience[1].length` still returns **2**.
 
 * **Question 2:** Can `audience.length` change after the array has been created? What if a new row is needed?
-  * **Answer:** No. The length of an array cannot be changed after it has been created. If a new row is needed, a new larger array must be created and the old elements must be copied, or a collection such as `ArrayList` can be used.
+  * **Answer:** No. The length of an array is fixed once it is created. If a new row is needed, a new larger array must be created and the old rows copied into it, or a collection such as `ArrayList` can be used.
 
 * **Question 3:** Discuss the limitations of arrays in Java.
-  * **Answer:** Arrays have a fixed size after creation, store elements of one declared data type, and require valid indices when accessing elements. Inserting or removing elements can also require copying data. However, arrays are useful when the number of elements is known and fast index-based access is needed.
+  * **Answer:** An array has a fixed size after creation, holds elements of one declared type, and accessing an invalid index throws an exception. Inserting or removing elements requires copying data. However, arrays are efficient when the number of elements is known, because index-based access is fast.
 
 #### 2.1.5 Modified Program Code
 
-The following is the modified program that displays the length of each row and the audience names in every row using `String.join()`.
+The following is the final modified program (`Cinema20Modif4.java`) that displays the length of each row and the audience names in every row using `String.join()`.
 
 ```java
 package week13;
 
 public class Cinema20Modif4 {
     public static void main(String[] args) {
+        
         String[][] audience = new String[4][2];
-
         audience[0][0] = "Amin";
         audience[0][1] = "Bena";
         audience[1][0] = "Candra";
@@ -181,41 +177,40 @@ public class Cinema20Modif4 {
         audience[3][1] = "Hana";
 
         System.out.println(audience.length);
-
         for (String[] rowAudience : audience) {
             System.out.println("Row length: " + rowAudience.length);
         }
-
+        
         System.out.printf("%s \t %s\n", audience[0][0], audience[0][1]);
         System.out.printf("%s \t %s\n", audience[1][0], audience[1][1]);
         System.out.printf("%s \t %s\n", audience[2][0], audience[2][1]);
         System.out.printf("%s \t %s\n", audience[3][0], audience[3][1]);
 
         for (int i = 0; i < audience.length; i++) {
-            System.out.println("Audience in row " + (i + 1) + ": "
-                    + String.join(", ", audience[i]));
+            System.out.println("Audience in row " + (i + 1) + ": " + String.join(", ",audience[i]));
         }
+
+
+        
     }
 }
 ```
 
 #### 2.1.6 Modified Program Output / Screenshot
 
-**[Insert Modified Experiment 1 Output Screenshot Here]**
+![Output Experiment 1 Modification](images/P1M.png)
 
 ---
 
 ### 2.2 Experiment 2: Scanner and Loops for Input and Output of a 2-Dimensional Array
 
-This experiment uses `Scanner` to enter audience names and their seat positions. The program stores the data in a 2-dimensional array. The modified version adds a menu, validates seat positions, checks whether a seat is already occupied, and displays empty seats as `***`.
+This experiment uses `Scanner` to enter audience names and their seat positions (row and column) into a 2-dimensional array. The modified version is intended to add a menu, validate seat positions, check whether a seat is already occupied, and display empty seats as `***`.
 
 #### 2.2.1 Java Program Code
 
 ```java
 package week13;
-
 import java.util.Scanner;
-
 public class CinemaWithScanner20 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -226,233 +221,182 @@ public class CinemaWithScanner20 {
         while (true) {
             System.out.print("Enter name: ");
             name = sc.nextLine();
-
             System.out.print("Enter row: ");
             row = sc.nextInt();
-
-            System.out.print("Enter column: ");
+            System.out.print("Enter coloumn: ");
             col = sc.nextInt();
             sc.nextLine();
 
-            audience[row - 1][col - 1] = name;
+            audience[row -1][col - 1] = name;
 
             System.out.print("Add another audience member? (y/n): ");
             choice = sc.nextLine();
 
             if (choice.equalsIgnoreCase("n")) {
                 break;
-            }
+            }   
         }
-
-        sc.close();
     }
 }
 ```
 
 #### 2.2.2 Program Output / Screenshot
 
-**[Insert Experiment 2 Output Screenshot Here]**
+The program only stores the data in the array, so the screen shows the input prompts only.
+
+![Output Experiment 2](images/P2.png)
 
 #### 2.2.3 Answers to Questions / Reflection Questions
 
 * **Question 1:** Must the elements of an array be filled from `Scanner` in order, starting from index 0? Explain!
-  * **Answer:** No. The user can enter data for any valid seat because the program uses the row and column values as indices. The program subtracts 1 from each input because the seat numbers start from 1, while Java array indices start from 0.
+  * **Answer:** **No.** The user can enter data for any valid seat because the program uses the row and column input as indices. The program subtracts 1 from each input (`audience[row - 1][col - 1]`) because seat numbers start from 1 while Java indices start from 0.
 
 * **Question 2:** Modify the program so that it shows a menu with three options: enter audience data, show the audience list, and exit.
-  * **Answer:** The program can use a `while` loop and a `switch` statement to display and process the menu. The complete modified program is provided in Section 2.2.4.
+  * **Answer:** The program can wrap the logic in a `do-while` loop that prints the menu and reads the choice, then uses a `switch` statement: case 1 reads name, row, and column; case 2 prints the array; case 3 ends the loop. The loop stops when the choice is 3.
 
 * **Question 3:** Modify the program to handle a row or column number that does not exist.
-  * **Answer:** Before accessing the array, the program must check whether the row is between 1 and `audience.length`. It must also check whether the column is between 1 and `audience[row - 1].length`. If the input is outside the valid range, the program displays a warning and asks for the input again.
+  * **Answer:** Before accessing the array, the program must check that the row is between 1 and `audience.length`, and that the column is between 1 and `audience[row - 1].length`. Without this check, an invalid number such as row 5 throws `ArrayIndexOutOfBoundsException`. If the input is invalid, the program prints a warning and asks for the input again.
 
 * **Question 4:** In menu 1, display a warning if the chosen seat is already taken, then ask for the row and column again.
-  * **Answer:** A seat is already taken when `audience[row - 1][col - 1] != null`. The program must check this condition after validating the row and column. If the seat is occupied, it displays a warning and repeats the seat input.
+  * **Answer:** A seat is taken when `audience[row - 1][col - 1] != null`. This check must come after the row and column validation. If the seat is taken, the program prints a warning and repeats the row and column input.
 
 * **Question 5:** In menu 2, if a seat is empty (`null`), display `***` instead of `null`.
-  * **Answer:** The program can use a conditional expression. If an element is `null`, it displays `***`; otherwise, it displays the audience member's name.
+  * **Answer:** The program can use a conditional expression, for example `audience[i][j] == null ? "***" : audience[i][j]`, inside the nested loops that print the array.
 
 #### 2.2.4 Modified Program Code
 
+The file `CinemaWithScanner20Modif1.java` currently has the same content as `CinemaWithScanner20.java`: it does not yet contain the menu, the seat validation, the occupied-seat check, or the `***` display described in Questions 2-5. The code below is the file as submitted.
+
 ```java
 package week13;
-
 import java.util.Scanner;
-
 public class CinemaWithScanner20Modif1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int row, col;
+        String name, choice;
         String[][] audience = new String[4][2];
-        int menu;
 
-        do {
-            System.out.println("\n=== MINI CINEMA MENU ===");
-            System.out.println("1. Enter audience data");
-            System.out.println("2. Show audience list");
-            System.out.println("3. Exit");
-            System.out.print("Choose menu: ");
-            menu = sc.nextInt();
+        while (true) {
+            System.out.print("Enter name: ");
+            name = sc.nextLine();
+            System.out.print("Enter row: ");
+            row = sc.nextInt();
+            System.out.print("Enter coloumn: ");
+            col = sc.nextInt();
             sc.nextLine();
 
-            switch (menu) {
-                case 1:
-                    System.out.print("Enter name: ");
-                    String name = sc.nextLine();
+            audience[row -1][col - 1] = name;
 
-                    int row, col;
+            System.out.print("Add another audience member? (y/n): ");
+            choice = sc.nextLine();
 
-                    while (true) {
-                        System.out.print("Enter row (1-4): ");
-                        row = sc.nextInt();
+            if (choice.equalsIgnoreCase("n")) {
+                break;
+            }   
+        }
 
-                        if (row < 1 || row > audience.length) {
-                            System.out.println("Invalid row number!");
-                            continue;
-                        }
-
-                        System.out.print("Enter column (1-2): ");
-                        col = sc.nextInt();
-
-                        if (col < 1 || col > audience[row - 1].length) {
-                            System.out.println("Invalid column number!");
-                            continue;
-                        }
-
-                        if (audience[row - 1][col - 1] != null) {
-                            System.out.println("This seat is already occupied!");
-                            continue;
-                        }
-
-                        audience[row - 1][col - 1] = name;
-                        System.out.println("Audience data saved.");
-                        break;
-                    }
-
-                    sc.nextLine();
-                    break;
-
-                case 2:
-                    System.out.println("\n=== AUDIENCE LIST ===");
-
-                    for (int i = 0; i < audience.length; i++) {
-                        for (int j = 0; j < audience[i].length; j++) {
-                            String seat = audience[i][j] == null
-                                    ? "***" : audience[i][j];
-                            System.out.print(seat + "\t");
-                        }
-                        System.out.println();
-                    }
-                    break;
-
-                case 3:
-                    System.out.println("Program exited.");
-                    break;
-
-                default:
-                    System.out.println("Invalid menu choice!");
-            }
-
-        } while (menu != 3);
-
-        sc.close();
+        
     }
 }
 ```
 
 #### 2.2.5 Modified Program Output / Screenshot
 
-**[Insert Modified Experiment 2 Output Screenshot Here]**
+![Output Experiment 2 Modification](images/P2M.png)
 
 #### 2.2.6 Discussion Questions
 
 * **Question 1:** If the user types letters at the row prompt, `nextInt()` throws an `InputMismatchException`. How should the program handle this input error?
-  * **Answer:** The program should catch the exception using a `try-catch` statement or check the input using `hasNextInt()`. It should display an error message, clear the invalid input from the Scanner, and ask the user to enter a number again. This prevents the program from stopping unexpectedly.
+  * **Answer:** The program should catch the exception with `try-catch`, or check the input first with `hasNextInt()`. It should print an error message, discard the invalid token (for example with `sc.next()`), and ask for the number again, so the program does not stop unexpectedly.
 
 * **Question 2:** If the user decides the number of rows and columns at run time, which part of the code must change?
-  * **Answer:** The array declaration must use values entered by the user, for example `new String[numRows][numColumns]`. The menu's validation limits and the loops should use `audience.length` and `audience[i].length` instead of fixed values.
+  * **Answer:** The array declaration must use the values entered by the user, for example `new String[numRows][numColumns]`. The validation limits and loops must use `audience.length` and `audience[i].length` instead of the fixed numbers 4 and 2.
 
 * **Question 3:** Why can a 2-dimensional array not change its size after it is created?
-  * **Answer:** Java arrays have a fixed length when they are instantiated. To use a different size, the program must create a new array and copy the existing data, or use a dynamic collection.
+  * **Answer:** A Java array gets a fixed length when it is instantiated, because its memory is allocated at that time. To use another size, the program must create a new array and copy the existing data, or use a dynamic collection such as `ArrayList`.
 
 ---
 
 ### 2.3 Experiment 3: 2-Dimensional Array with Rows of Different Lengths
 
-This experiment introduces a jagged array. A jagged array is a 2-dimensional array in which each row can have a different number of elements. The program creates three rows with lengths of 5, 3, and 1.
+This experiment introduces a jagged array: a 2-dimensional array in which each row can have a different number of elements. The program creates three rows with lengths of 5, 3, and 1.
 
 #### 2.3.1 Java Program Code
 
 ```java
 package week13;
-
+import java.util.Scanner;
 import java.util.Arrays;
-
 public class Numbers20 {
     public static void main(String[] args) {
-        int[][] myNumbers = new int[3][];
+        Scanner sc = new Scanner(System.in);
 
+        int[][] myNumbers = new int[3][];
         myNumbers[0] = new int[5];
         myNumbers[1] = new int[3];
         myNumbers[2] = new int[1];
 
-        for (int i = 0; i < myNumbers.length; i++) {
+        for(int i = 0; i < myNumbers.length; i++) {
             System.out.println(Arrays.toString(myNumbers[i]));
         }
 
         for (int i = 0; i < myNumbers.length; i++) {
-            System.out.println("Length of row " + (i + 1) + ": "
-                    + myNumbers[i].length);
+            System.out.println("Length of rows " + (i + 1) + " : " + myNumbers[i].length);
         }
+
     }
+    
 }
 ```
 
 #### 2.3.2 Program Output / Screenshot
 
-The default value of every `int` element is 0. Therefore, the rows are displayed as `[0, 0, 0, 0, 0]`, `[0, 0, 0]`, and `[0]`.
+The default value of every `int` element is 0, so the rows are printed as `[0, 0, 0, 0, 0]`, `[0, 0, 0]`, and `[0]`, followed by `Length of rows 1 : 5`, `Length of rows 2 : 3`, and `Length of rows 3 : 1`.
 
-**[Insert Experiment 3 Output Screenshot Here]**
+![Output Experiment 3](images/P3.png)
 
 #### 2.3.3 Answers to Questions / Reflection Questions
 
 * **Question 1:** What does `Arrays.toString()` do?
-  * **Answer:** `Arrays.toString()` converts the elements of a one-dimensional array into a readable string. It displays the elements inside square brackets and separates them with commas.
+  * **Answer:** `Arrays.toString()` converts the elements of a one-dimensional array into a readable string, with the elements inside square brackets separated by commas, for example `[0, 0, 0]`.
 
 * **Question 2:** In Code 16, `Arrays.toString()` is called on `myNumbers[i]`. Change the call to `Arrays.toString(myNumbers)`. What is displayed? Explain.
-  * **Answer:** It displays the type and identity information of the inner arrays instead of their elements, for example values similar to `[[I@...`. This happens because `myNumbers` is a two-dimensional array, so each element is another array. `Arrays.toString()` does not recursively display the contents of those inner arrays.
+  * **Answer:** It prints a list of object references that start with **`[[I@`** followed by a hash code, instead of the numbers. `myNumbers` is a 2-dimensional array, so each of its elements is another `int[]`. `Arrays.toString()` only converts the elements of the outer array one level deep, so each inner array is printed as its type and identity (`[I@...`) rather than its contents.
 
 * **Question 3:** Run `System.out.println(Arrays.deepToString(myNumbers));`. Compare the result with Code 16. Why is `deepToString()` needed for a 2-dimensional array?
-  * **Answer:** `Arrays.deepToString()` displays the contents of all rows and their elements in one readable string, for example `[[0, 0, 0, 0, 0], [0, 0, 0], [0]]`. It is needed because a 2-dimensional array contains other arrays, and `deepToString()` can display nested array contents recursively.
+  * **Answer:** It prints **`[[0, 0, 0, 0, 0], [0, 0, 0], [0]]`**, all rows in one line. Code 16 prints the same values one row per line because it calls `Arrays.toString()` once per row. `deepToString()` is needed because it goes through nested arrays recursively and prints their contents.
 
 * **Question 4:** What is the default value of an array element of type `int`?
-  * **Answer:** The default value is `0`. Java automatically initializes elements of an `int` array to zero when the array is created.
+  * **Answer:** The default value is **`0`**. Java initializes every element of a new `int` array to zero.
 
 * **Question 5:** Add code to display the length of each row.
-  * **Answer:** The code is:
+  * **Answer:** The code in `Numbers20.java` is:
 
 ```java
 for (int i = 0; i < myNumbers.length; i++) {
-    System.out.println("Length of row " + (i + 1) + ": "
-            + myNumbers[i].length);
+    System.out.println("Length of rows " + (i + 1) + " : " + myNumbers[i].length);
 }
 ```
 
-  * The output shows row 1 has 5 elements, row 2 has 3 elements, and row 3 has 1 element.
+  * The output shows that row 1 has 5 elements, row 2 has 3, and row 3 has 1.
 
 * **Question 6:** The array `myNumbers` has a different length for each row. Can the length of an array be changed after it has been instantiated? Explain.
-  * **Answer:** No. The length of an array cannot be changed after instantiation. However, because a 2-dimensional array is an array of row arrays, a row can be replaced with a new array that has a different length. This does not change the number of rows in the outer array.
+  * **Answer:** No. The length of an array cannot change after instantiation. However, a 2-dimensional array is an array of row arrays, so a row can be **replaced** by a new array with a different length. This changes the row, not the length of the array that was already created, and the number of rows stays the same.
 
 * **Question 7:** After instantiation, run `myNumbers[0] = new int[7];`, then print `myNumbers.length` and `myNumbers[0].length`. Which value changes? Why?
-  * **Answer:** `myNumbers.length` remains 3, while `myNumbers[0].length` changes from 5 to 7. This happens because only the first row is replaced with a new array containing 7 elements. The outer array still has 3 rows.
+  * **Answer:** `myNumbers.length` stays **3**, while `myNumbers[0].length` changes from 5 to **7**. Only the first row is replaced by a new array with 7 elements, and the outer array still has 3 rows.
 
 #### 2.3.4 Discussion Questions
 
 * **Question 1:** Why does `myNumbers[0][0]` change after running `int[][] copy = myNumbers; copy[0][0] = 99;`?
-  * **Answer:** The assignment `copy = myNumbers` copies the reference, not the array contents. Both variables point to the same outer array and the same inner arrays. Therefore, changing an element through `copy` also changes the value accessed through `myNumbers`.
+  * **Answer:** The assignment `copy = myNumbers` copies only the **reference**, not the contents. Both variables point to the same outer array and the same row arrays, so changing an element through `copy` also changes it when read through `myNumbers`. In the test, `myNumbers[0][0]` became **99**.
 
 * **Question 2:** What is the difference from copying the values one by one with a loop?
-  * **Answer:** Copying with `copy = myNumbers` only creates another reference to the same array. Copying the values one by one into newly created arrays creates independent row arrays, so changes to one copy do not affect the other.
+  * **Answer:** Copying with `copy = myNumbers` creates a second name for the same array. Copying value by value into newly created arrays creates independent arrays, so changing one copy does not affect the other.
 
 * **Question 3:** If you want to copy a 2-dimensional array correctly, what would the copying code look like? Is `clone()` enough?
-  * **Answer:** A deep copy can be made by creating a new outer array and a new array for every row, then copying each element:
+  * **Answer:** A deep copy creates a new outer array and a new array for every row, then copies each element:
 
 ```java
 int[][] copy = new int[myNumbers.length][];
@@ -466,42 +410,34 @@ for (int i = 0; i < myNumbers.length; i++) {
 }
 ```
 
-  * Calling `myNumbers.clone()` is not enough for a deep copy. It only copies the outer array, while the inner row arrays are still shared. A deep copy must also copy every row.
-
-#### 2.3.5 Additional Program Output / Screenshot
-
-**[Insert Additional Experiment 3 Output Screenshot Here]**
+  * `myNumbers.clone()` is **not enough**. It copies only the outer array, so the row arrays are still shared: in the test, changing `c2[0][0]` through the clone also changed `myNumbers[0][0]`. After the deep copy above, changing `deep[0][0]` did not change `myNumbers[0][0]`.
 
 ---
 
 ### 2.4 Experiment 4: SIAKAD Case Study
 
-This experiment applies a 2-dimensional array to an academic information system. The program stores the scores of students in several courses, calculates the average score for each student, and calculates the average score for each course.
+This experiment applies a 2-dimensional array to an academic information system. The program stores the scores of 4 students in 3 courses, calculates the average score of each student, and calculates the average score of each course.
 
 #### 2.4.1 Java Program Code
 
 ```java
 package week13;
-
 import java.util.Scanner;
-
 public class SIAKAD20 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[][] scores = new int[4][3];
 
-        for (int i = 0; i < scores.length; i++) {
+        for(int i = 0; i < scores.length; i++) {
             System.out.println("Enter scores student no. " + (i + 1));
             double totalPerStudent = 0;
 
             for (int j = 0; j < scores[i].length; j++) {
-                System.out.print("Score for course " + (j + 1) + ": ");
+                System.out.print("Score for course " + (j + 1) + (" : "));
                 scores[i][j] = sc.nextInt();
                 totalPerStudent += scores[i][j];
             }
-
-            System.out.println("Average score: "
-                    + totalPerStudent / scores[i].length);
+            System.out.println("Average score: " + totalPerStudent / scores[i].length);
         }
 
         System.out.println("\n========================================");
@@ -511,95 +447,82 @@ public class SIAKAD20 {
             double totalPerCourse = 0;
 
             for (int i = 0; i < scores.length; i++) {
-                totalPerCourse += scores[i][j];
+            totalPerCourse += scores[i][j];
             }
 
-            System.out.println("Course " + (j + 1) + ": "
-                    + totalPerCourse / scores.length);
+            System.out.println("Course " + (j + 1) + ": " + totalPerCourse /
+            scores.length);
         }
-
-        sc.close();
     }
 }
 ```
 
 #### 2.4.2 Program Output / Screenshot
 
-**[Insert Experiment 4 Output Screenshot Here]**
+![Output Experiment 4](images/P4.png)
 
 #### 2.4.3 Answers to Questions / Reflection Questions
 
 * **Question 1:** What if the number of students and the number of courses change? Modify the SIAKAD program so that both numbers can be decided while the program runs.
-  * **Answer:** The program can ask the user to enter the number of students and courses using `Scanner`. These values are then used to create the array dynamically with `new int[numStudent][numCourse]`. All loops should use the array's `length` properties instead of fixed numbers.
+  * **Answer:** The program asks the user for the number of students and courses with `Scanner`, then creates the array with `new int[numStudent][numCourse]`. All loops use `scores.length` and `scores[i].length`, so they adapt to the entered sizes. The result is in Section 2.4.4.
 
 #### 2.4.4 Modified Program Code
 
 ```java
 package week13;
-
 import java.util.Scanner;
-
 public class SIAKAD20Modif1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int numStudent, numCourse;
 
-        System.out.print("Enter the number of students: ");
+        System.out.print("Enter the number of student: ");
         numStudent = sc.nextInt();
-
-        System.out.print("Enter the number of courses: ");
+        System.out.print("Enter the number of course: ");
         numCourse = sc.nextInt();
 
-        if (numStudent <= 0 || numCourse <= 0) {
-            System.out.println("The number of students and courses must be greater than 0.");
-        } else {
-            int[][] scores = new int[numStudent][numCourse];
+        int[][] scores = new int[numStudent][numCourse];
 
-            for (int i = 0; i < scores.length; i++) {
-                System.out.println("Enter scores student no. " + (i + 1));
-                double totalPerStudent = 0;
+        for(int i = 0; i < scores.length; i++) {
+            System.out.println("Enter scores student no. " + (i + 1));
+            double totalPerStudent = 0;
 
-                for (int j = 0; j < scores[i].length; j++) {
-                    System.out.print("Score for course " + (j + 1) + ": ");
-                    scores[i][j] = sc.nextInt();
-                    totalPerStudent += scores[i][j];
-                }
-
-                System.out.println("Average score: "
-                        + totalPerStudent / scores[i].length);
+            for (int j = 0; j < scores[i].length; j++) {
+                System.out.print("Score for course " + (j + 1) + (" : "));
+                scores[i][j] = sc.nextInt();
+                totalPerStudent += scores[i][j];
             }
-
-            System.out.println("\n========================================");
-            System.out.println("Average score of each course:");
-
-            for (int j = 0; j < scores[0].length; j++) {
-                double totalPerCourse = 0;
-
-                for (int i = 0; i < scores.length; i++) {
-                    totalPerCourse += scores[i][j];
-                }
-
-                System.out.println("Course " + (j + 1) + ": "
-                        + totalPerCourse / scores.length);
-            }
+            System.out.println("Average score: " + totalPerStudent / scores[i].length);
         }
 
-        sc.close();
+        System.out.println("\n========================================");
+        System.out.println("Average score of each course:");
+
+        for (int j = 0; j < scores[0].length; j++) {
+            double totalPerCourse = 0;
+
+            for (int i = 0; i < scores.length; i++) {
+            totalPerCourse += scores[i][j];
+            }
+
+            System.out.println("Course " + (j + 1) + ": " + totalPerCourse /
+            scores.length);
+        }
     }
 }
 ```
 
 #### 2.4.5 Modified Program Output / Screenshot
 
-**[Insert Modified Experiment 4 Output Screenshot Here]**
+![Output Experiment 4 Modification](images/P4M.png)
 
 #### 2.4.6 Discussion Questions
 
 * **Question 1:** In Code 20, `totalPerStudent` is declared inside the outer loop. What happens if you move the declaration outside the loop? Explain with an example of scores.
-  * **Answer:** If `totalPerStudent` is declared outside the outer loop and is not reset for every student, the total score from the previous student will be included in the next student's total. For example, if student 1 has a total score of 240 and student 2 has a total score of 180, student 2 could incorrectly use a total of 420. Therefore, the variable must be reset to 0 for every student.
+  * **Answer:** If `totalPerStudent` is declared outside the outer loop and is not reset, the total of the previous student carries over to the next student. For example, if student 1 has a total of 240 and student 2 has a total of 180, student 2 would get 420 and a wrong average of 140 instead of 60. Declaring it inside the loop resets it to 0 for each student.
 
 * **Question 2:** If some scores have not been entered yet (they hold the default value 0), how does this affect the average? Should the program distinguish "not entered" from a score of 0?
-  * **Answer:** A score that has not been entered is treated as 0 and lowers the calculated average. The program should distinguish between a score that has not been entered and a real score of 0 when incomplete data is possible. For example, it can use a separate marker or track how many scores have actually been entered before calculating the average.
+  * **Answer:** A missing score counts as 0 and lowers the average, because the division still uses the full number of courses. When data can be incomplete, the program should distinguish "not entered" from a real 0, for example by using a separate marker value or by counting how many scores were actually entered and dividing by that count.
 
 ---
 
@@ -607,37 +530,30 @@ public class SIAKAD20Modif1 {
 
 ### 3.1 Assignment 1: Survey Data and Average Scores
 
-This assignment implements a survey program with 10 respondents and 6 questions. Each respondent gives an answer from 1 to 5. The program stores all answers in a 2-dimensional array and calculates the average score for each respondent, each question, and the entire survey.
+This assignment implements a survey program with 10 respondents and 6 questions. Each answer must be from 1 to 5. The program stores all answers in a 2-dimensional array and calculates the average score for each respondent, each question, and the whole survey.
 
 #### 3.1.1 Java Program Code
 
 ```java
 package week13;
-
 import java.util.Scanner;
-
 public class Assignment1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
-        final int NUM_RESPONDENTS = 10;
-        final int NUM_QUESTIONS = 6;
-
-        int[][] surveyData = new int[NUM_RESPONDENTS][NUM_QUESTIONS];
+        int[][] surveyData = new int[10][6];
         double totalSurvey = 0;
 
         for (int i = 0; i < surveyData.length; i++) {
-            System.out.println("Enter data for respondent " + (i + 1));
-
+            System.out.println("Enter data for respondent. " + (i + 1));
+            
             for (int j = 0; j < surveyData[i].length; j++) {
                 do {
-                    System.out.print("Enter the answer for question "
-                            + (j + 1) + " (1-5): ");
+                    System.out.print("Enter the answer for question " + (j + 1) + ("(1-5): "));
                     surveyData[i][j] = sc.nextInt();
 
                     if (surveyData[i][j] < 1 || surveyData[i][j] > 5) {
-                        System.out.println("Invalid input! Please enter 1-5.");
-                    }
+                        System.out.println("invalid input! please enter 1-5.");
+                    } 
                 } while (surveyData[i][j] < 1 || surveyData[i][j] > 5);
 
                 totalSurvey += surveyData[i][j];
@@ -653,28 +569,27 @@ public class Assignment1 {
                 sum += surveyData[i][j];
             }
 
-            double average = (double) sum / surveyData[i].length;
-            System.out.printf("Respondent %d: %.2f%n", i + 1, average);
+            double average = (double) sum / 6;
+            System.out.println("Respondent: " + (i + 1) + average);
         }
 
         System.out.println("\n=== AVERAGE SCORE PER QUESTION ===");
 
-        for (int j = 0; j < surveyData[0].length; j++) {
+        for (int j = 0; j < 6; j++) {
             int sum = 0;
 
             for (int i = 0; i < surveyData.length; i++) {
                 sum += surveyData[i][j];
             }
 
-            double average = (double) sum / surveyData.length;
-            System.out.printf("Question %d: %.2f%n", j + 1, average);
+            double average = (double) sum / 10;
+            System.out.println("Question: " + (j + 1) + average);
         }
 
-        double overallAverage = totalSurvey
-                / (NUM_RESPONDENTS * NUM_QUESTIONS);
+        double overallAverage = (double) totalSurvey / 60;
 
         System.out.println("\n=== OVERALL AVERAGE SCORE ===");
-        System.out.printf("Overall Average: %.2f%n", overallAverage);
+        System.out.print("Overall Average: %.2f%n" + overallAverage);
 
         sc.close();
     }
@@ -683,40 +598,37 @@ public class Assignment1 {
 
 #### 3.1.2 Program Output / Screenshot
 
-**[Insert Assignment 1 Output Screenshot Here]**
+![Output Assignment 1](images/T1.png)
 
 #### 3.1.3 Program Analysis
 
-1. The array `surveyData` stores 10 respondents in rows and 6 questions in columns.
-2. The nested loops are used to receive each respondent's answers.
-3. The `do-while` loop validates every answer so that only values from 1 to 5 are accepted.
-4. The first calculation loop adds the six answers from each respondent and divides the total by the number of questions.
-5. The second calculation loop adds the answers for each question from all respondents and divides the total by the number of respondents.
-6. The overall average is calculated by dividing the sum of all answers by 60.
+1. The array `surveyData` (10 × 6) stores the respondents in rows and the questions in columns.
+2. The nested `for` loops read the six answers of each respondent from `Scanner`.
+3. The `do-while` loop repeats the input while the answer is below 1 or above 5, so only values from 1 to 5 are stored.
+4. Every accepted answer is added to `totalSurvey`, which is used for the overall average.
+5. The per-respondent loop adds the six answers in each row and divides the sum by 6.
+6. The per-question loop adds the ten answers in each column and divides the sum by 10.
+7. The overall average is `totalSurvey` divided by 60 (10 respondents × 6 questions).
 
 ---
 
 ## 4: CONCLUSION
 
-In this jobsheet, I learned how to use 2-dimensional arrays in Java to store and process data in rows and columns. I practiced declaring and initializing arrays, accessing elements using row and column indices, and displaying data using nested loops.
+In this jobsheet, I learned how to use 2-dimensional arrays in Java to store and process data in rows and columns. I practiced declaring and initializing arrays, accessing elements with row and column indices, and displaying data with nested loops. I also compared `for` and `foreach` loops and used `String.join()` to print a whole row.
 
-I also learned the differences between `for` and `foreach` loops, how to use `String.join()`, and how to handle empty elements with the default value `null`. In Experiment 2, I practiced receiving array data using `Scanner`, validating seat positions, and checking whether a seat was already occupied.
+I learned that unassigned elements keep their default values (`null` for `String`, `0` for `int`), that jagged arrays let each row have its own length, and that `Arrays.toString()` and `Arrays.deepToString()` behave differently on 2-dimensional arrays. I also learned that `copy = array` only copies the reference and that `clone()` is not a deep copy for 2-dimensional arrays. In Experiment 2, I practiced reading seat positions with `Scanner` and converting them to array indices.
 
-In Experiment 3, I learned about jagged arrays, where each row can have a different length. I also learned the differences between `Arrays.toString()` and `Arrays.deepToString()`, as well as the difference between copying an array reference and making a deep copy.
-
-In Experiment 4, I applied 2-dimensional arrays to calculate student and course averages. Finally, the independent assignment helped me apply nested loops, input validation, and average calculations to survey data.
-
-Overall, this jobsheet improved my understanding of 2-dimensional arrays and how they can be used to solve practical problems in Java.
+In Experiment 4 and the independent assignment, I applied nested loops to calculate averages per row, per column, and overall, and used a `do-while` loop to validate input from 1 to 5. Overall, this jobsheet improved my understanding of 2-dimensional arrays and how they solve practical problems in Java.
 
 ---
 
 ## 5: REFLECTION
 
 * **Question 1:** Name two real-world situations that can be modeled with a 2-dimensional array, and explain what the rows and columns represent.
-  * **Answer:** The first example is a cinema seating system. The rows represent seat rows, while the columns represent seat positions in each row. The second example is a student score system. The rows represent students, while the columns represent courses and their scores.
+  * **Answer:** The first is a cinema seating system: rows represent seat rows and columns represent seat positions in each row. The second is a student score system: rows represent students and columns represent courses.
 
 * **Question 2:** What is the main difference between a square 2-dimensional array and a jagged array? Give one example use case for each.
-  * **Answer:** A square 2-dimensional array has the same number of columns in every row and has an equal number of rows and columns. An example is a 3 × 3 matrix used in mathematical calculations. A jagged array has rows with different lengths. An example is storing the number of students in classes where each class has a different number of students.
+  * **Answer:** A square array has the same number of rows and columns, and every row has the same length; an example is a 3 × 3 matrix used in mathematical calculations. A jagged array has rows of different lengths; an example is storing the students of several classes where each class has a different number of students.
 
 * **Question 3:** In which part of this jobsheet did you make index mistakes most often? How can you prevent them?
-  * **Answer:** Index mistakes can happen when accessing array elements, especially when converting seat numbers entered by the user into Java indices. I can prevent them by remembering that Java indices start from 0, checking the valid range before accessing an element, and using `array.length` in loop conditions instead of fixed numbers.
+  * **Answer:** Index mistakes are most likely when converting the seat numbers typed by the user (starting from 1) into Java indices (starting from 0) in Experiment 2. I can prevent them by subtracting 1 consistently, checking the valid range before accessing an element, and using `array.length` and `array[i].length` in loop conditions instead of fixed numbers.
