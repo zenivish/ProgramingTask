@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" width="100%" height="256" role="img" aria-label="Semester 1 Curriculum Architecture">
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B101B"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes topPulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      .track-dash { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+      .p1 { animation: topPulse 4s ease-in-out infinite 0s; }
+      .p2 { animation: topPulse 4s ease-in-out infinite 1s; }
+      .p3 { animation: topPulse 4s ease-in-out infinite 2s; }
+      .p4 { animation: topPulse 4s ease-in-out infinite 3s; }
+    </style>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="0" y="0" width="1200" height="256" rx="16" fill="#080C14" stroke="#1E293B" stroke-width="1.2"/>
+
+  <!-- Header bar -->
+  <text x="28" y="34" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.8" class="mono">CURRICULUM PROGRESSION PIPELINE</text>
+  <text x="1172" y="34" text-anchor="end" fill="#475569" font-size="11" font-weight="600" letter-spacing="1.2" class="mono">4 PHASES · 10 LAB MODULES</text>
+  <line x1="24" y1="48" x2="1176" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Connector Paths between 4 cards -->
+  <!-- Card positions: x=24 (w=258), x=322 (w=258), x=620 (w=258), x=918 (w=258). Gaps: 282..322, 580..620, 878..918 -->
+  <path id="conn1" d="M 282 146 L 322 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 282 146 L 322 146" stroke="#F89820" stroke-width="2" fill="none" class="track-dash"/>
+
+  <path id="conn2" d="M 580 146 L 620 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 580 146 L 620 146" stroke="#38BDF8" stroke-width="2" fill="none" class="track-dash"/>
+
+  <path id="conn3" d="M 878 146 L 918 146" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M 878 146 L 918 146" stroke="#34D399" stroke-width="2" fill="none" class="track-dash"/>
+
+  <!-- Traveling Signal Pulses -->
+  <circle r="4" fill="#FBBF24" filter="url(#softGlow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 282 146 L 322 146"/>
+  </circle>
+  <circle r="4" fill="#38BDF8" filter="url(#softGlow)">
+    <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 580 146 L 620 146"/>
+  </circle>
+  <circle r="4" fill="#34D399" filter="url(#softGlow)">
+    <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M 878 146 L 918 146"/>
+  </circle>
+
+  <!-- Stage 01: Control Flow -->
+  <g transform="translate(24, 68)">
+    <rect width="258" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="3.5" rx="1.75" fill="#F89820" class="p1"/>
+    <text x="18" y="30" fill="#FBBF24" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">01 · CONTROL FLOW</text>
+    <text x="18" y="56" fill="#F8FAFC" font-size="18" font-weight="700" class="sans">Selection &amp; Logic</text>
+    <text x="18" y="82" fill="#94A3B8" font-size="12.5" class="sans">if/else, switch, ternary,</text>
+    <text x="18" y="100" fill="#94A3B8" font-size="12.5" class="sans">nested guards &amp; case studies</text>
+    <rect x="18" y="124" width="110" height="24" rx="6" fill="#F89820" fill-opacity="0.12" stroke="#F89820" stroke-opacity="0.35"/>
+    <text x="73" y="140" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="600" class="mono">Week 5 – 7</text>
+    <text x="240" y="140" text-anchor="end" fill="#64748B" font-size="11" class="mono">14 files</text>
+  </g>
+
+  <!-- Stage 02: Iteration -->
+  <g transform="translate(322, 68)">
+    <rect width="258" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="3.5" rx="1.75" fill="#38BDF8" class="p2"/>
+    <text x="18" y="30" fill="#38BDF8" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">02 · ITERATION</text>
+    <text x="18" y="56" fill="#F8FAFC" font-size="18" font-weight="700" class="sans">Loops &amp; Patterns</text>
+    <text x="18" y="82" fill="#94A3B8" font-size="12.5" class="sans">for, while, do-while, break,</text>
+    <text x="18" y="100" fill="#94A3B8" font-size="12.5" class="sans">nested geometric matrices</text>
+    <rect x="18" y="124" width="110" height="24" rx="6" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <text x="73" y="140" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="600" class="mono">Week 9 – 10</text>
+    <text x="240" y="140" text-anchor="end" fill="#64748B" font-size="11" class="mono">16 files</text>
+  </g>
+
+  <!-- Stage 03: Data Structures -->
+  <g transform="translate(620, 68)">
+    <rect width="258" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="3.5" rx="1.75" fill="#34D399" class="p3"/>
+    <text x="18" y="30" fill="#34D399" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">03 · STRUCTURES</text>
+    <text x="18" y="56" fill="#F8FAFC" font-size="18" font-weight="700" class="sans">1D &amp; 2D Arrays</text>
+    <text x="18" y="82" fill="#94A3B8" font-size="12.5" class="sans">Linear search, sorting, cinema</text>
+    <text x="18" y="100" fill="#94A3B8" font-size="12.5" class="sans">seating &amp; SIAKAD matrices</text>
+    <rect x="18" y="124" width="118" height="24" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.35"/>
+    <text x="77" y="140" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600" class="mono">Week 12 – 13</text>
+    <text x="240" y="140" text-anchor="end" fill="#64748B" font-size="11" class="mono">25 files</text>
+  </g>
+
+  <!-- Stage 04: Modularization -->
+  <g transform="translate(918, 68)">
+    <rect width="258" height="164" rx="12" fill="url(#stageBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="3.5" rx="1.75" fill="#A78BFA" class="p4"/>
+    <text x="18" y="30" fill="#C4B5FD" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">04 · ABSTRACTION</text>
+    <text x="18" y="56" fill="#F8FAFC" font-size="18" font-weight="700" class="sans">Functions &amp; Recursion</text>
+    <text x="18" y="82" fill="#94A3B8" font-size="12.5" class="sans">Static methods, mixed arrays,</text>
+    <text x="18" y="100" fill="#94A3B8" font-size="12.5" class="sans">base cases &amp; call-stack trace</text>
+    <rect x="18" y="124" width="118" height="24" rx="6" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.35"/>
+    <text x="77" y="140" text-anchor="middle" fill="#DDD6FE" font-size="11" font-weight="600" class="mono">Week 14 – 16</text>
+    <text x="240" y="140" text-anchor="end" fill="#64748B" font-size="11" class="mono">23 files</text>
+  </g>
+</svg>
