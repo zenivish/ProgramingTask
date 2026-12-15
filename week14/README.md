@@ -46,9 +46,7 @@ public class Ex1Cafe20 {
 }
 ```
 
-#### 2.1.2 Running Result / Screenshot
-
-#### 2.1.3 Answers to Questions
+#### 2.1.2 Answers to Questions
 
 * **Question 1:** Does a function without parameters always have to be of type `void`? Give one example that returns a value.
   * **Answer:** **No.** The return type and the parameter list are independent. A function with no parameters can return any type. `void` is only used when the function does something (such as printing) and gives nothing back. For example, a parameterless function that returns a value in the cafe program:
@@ -127,11 +125,7 @@ public class Ex2Cafe20 {
 }
 ```
 
-#### 2.2.2 Running Result / Screenshot
-
-The comparison of `Menu("Andi", true)` and `Menu("Budi", false)` is explained in the answer to Question 1.
-
-#### 2.2.3 Answers to Questions
+#### 2.2.2 Answers to Questions
 
 * **Question 1:** What is the purpose of parameters? Compare `Menu("Andi", true)` and `Menu("Budi", false)`.
   * **Answer:** Parameters let the same function work with different data, so it does not need to be rewritten for each customer. `customerName` controls the greeting: it prints **"Welcome Andi!"** for the first call and **"Welcome Budi!"** for the second. `isMember` controls the `if` block: with `true` the line *"You are a member, enjoy off 10% off every purchase!"* appears, with `false` that line is **skipped**. The menu list below is the same in both outputs.
@@ -373,10 +367,6 @@ public class Ex3Q3Cafe20 {
 }
 ```
 
-#### 2.3.5 Modification Running Result
-The order is 2 × Black Coffee (menu 1), 1 × Latte (menu 3), then menu 7 is rejected and `0` ends the order. The grand total is 30,000 + 22,000 = Rp52,000.
-
-
 ---
 
 ### 2.4 Experiment 4: Varargs Functions
@@ -530,11 +520,6 @@ public class CuboidCalculatorFunction20 {
 }
 ```
 
-#### 2.5.2 Running Result / Screenshot
-Input length = 4, width = 3, height = 5. Both versions print the same result (area 12, volume 60).
-
-
-
 #### 2.5.3 Answers to Questions
 
 * **Question 1:** Is the output the same? Describe the execution order.
@@ -632,9 +617,6 @@ public class CuboidSurface20 {
     }
 }
 ```
-
-#### 2.5.5 Modification Running Result
-The results for the three cuboids are in the table in the answer to Question 4.
 
 ---
 
@@ -789,8 +771,6 @@ public class WasteBank20 {
 ```
 
 ![Output Assignment 2](images/T2.png)
-
-With deposits of 12.5, 8, 20.25, and 5 kg, the total is 45.75 kg and customer 3 (20.25 kg) is the top depositor with a balance of Rp60,750.
 
 ### 3.3 Assignment 3: Laundry Summary
 
