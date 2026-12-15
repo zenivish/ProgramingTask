@@ -19,7 +19,7 @@
 <br />
 
 > **Academic Programming Archive — Politeknik Negeri Malang**  
-> Structured multi-semester repository storing weekly jobsheets, lab experiments, case studies, and verified terminal outputs by **Mohammad Wisnu** (`264107020193`, Class **TI-1I / No. 20**), **D-IV Teknik Informatika**.
+> Structured multi-semester repository storing weekly jobsheets, lab experiments, case studies, and verified terminal outputs by **Mohammad Wisnu** (`264107020193`), **D-IV Teknik Informatika**.
 
 <br />
 
