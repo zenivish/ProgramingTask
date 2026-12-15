@@ -47,7 +47,6 @@ public class Ex1Cafe20 {
 ```
 
 #### 2.1.2 Running Result / Screenshot
-![Output Experiment 1](images/P1.png)
 
 #### 2.1.3 Answers to Questions
 
@@ -63,7 +62,6 @@ public class Ex1Cafe20 {
 * **Question 2:** Call `Menu()` three times and compare with writing the statements directly in `main`.
   * **Answer:** Calling `menu()` three times prints the menu **3 times** (verified by running the program). With a function, the code needs **14 lines**: 11 lines for the function (signature, 9 `println` statements, closing brace) plus 3 call lines. Without a function, `main` needs **27 lines** (3 × 9 `println`). The benefits of functions are: (1) the code is written once and reused, (2) the program is shorter and easier to read, (3) a change such as a new price is made in one place instead of three, and (4) each function can be tested on its own.
 
-  ![Output Experiment 1 Question 2](images/P1_Q2.png)
 
 * **Question 3:** Remove `static` from `menu()` and compile. What error appears?
   * **Answer:** The compiler reports:
@@ -72,12 +70,10 @@ public class Ex1Cafe20 {
     ```
     `main` is `static`, so it belongs to the class and runs without any object. A non-static method belongs to an object, so it can only be called through an object (for example `new Ex1Cafe20().menu()`). Calling it directly from `main` is not allowed, which is why `static` is needed here.
 
-  ![Output Experiment 1 Question 3](images/P1_Q3.png)
 
 * **Question 4:** Move `menu()` below `main`. Does the result change? Describe the execution flow.
   * **Answer:** **The result does not change.** The menu is displayed exactly as before. The execution flow is: (1) the JVM loads the class and looks for `public static void main(String[] args)` as the entry point, (2) the statements in `main` run from top to bottom, (3) the call `menu()` makes the program jump to the `menu()` function, (4) the 9 `println` statements run in order and the menu appears on the screen, (5) the program returns to `main`, which has no more statements, so the program ends. The order of declarations does not matter because the compiler reads the whole class before running anything, so it already knows every function. The execution order is decided by where functions are *called*, not by where they are *written*.
 
-  ![Output Experiment 1 Question 4](images/P1_Q4.png)
 
 ---
 
@@ -132,13 +128,8 @@ public class Ex2Cafe20 {
 ```
 
 #### 2.2.2 Running Result / Screenshot
-Customer "Andi", member, visiting at 10:00 (equivalent to `Menu("Andi", true)`):
 
-![Output Experiment 2 Andi](images/P2_A.png)
-
-Customer "Budi", not a member, visiting at 10:00 (equivalent to `Menu("Budi", false)`):
-
-![Output Experiment 2 Budi](images/P2_B.png)
+The comparison of `Menu("Andi", true)` and `Menu("Budi", false)` is explained in the answer to Question 1.
 
 #### 2.2.3 Answers to Questions
 
@@ -167,13 +158,10 @@ Customer "Budi", not a member, visiting at 10:00 (equivalent to `Menu("Budi", fa
     ```
     Calling with the right number of arguments but the wrong order, `menu(isMember, customerName, visitHour)`, gives `reason: argument mismatch; boolean cannot be converted to String`. The rules are: (1) the **number** of arguments must equal the number of parameters, (2) the **type** of each argument must match its parameter, and (3) the **order** of arguments must follow the order of the parameters.
 
-  ![Output Experiment 2 Question 3, call menu()](images/P2_Q3a.png)
-  ![Output Experiment 2 Question 3, call menu(true, "Andi")](images/P2_Q3b.png)
 
 * **Question 4:** Add `visitHour`, read input with `Scanner`, and test "Budi" (member) at 15:00.
   * **Answer:** The modification is already in the code above. `menu()` has the parameter `int visitHour` and prints "Happy Hour! 20% discount on all drinks" when `visitHour >= 14 && visitHour <= 16`. `main` reads the name, member status (`y`/`n`), and visit hour with `Scanner`, then passes them as arguments. For Budi (member) at 15:00 the output shows both the member message and the Happy Hour message.
 
-  ![Output Experiment 2 Question 4c](images/P2_Q4c.png)
 
 * **Question 5:** Output of the `changeName()` snippet.
   * **Answer:** The output is:
@@ -183,7 +171,6 @@ Customer "Budi", not a member, visiting at 10:00 (equivalent to `Menu("Budi", fa
     ```
     Java passes arguments **by value**. The parameter `name` in `changeName()` is a separate local variable that only receives a copy of the value from `main`. Assigning `"Guest"` to it changes only that local variable, so the `name` in `main` stays `"Andi"`. Therefore a parameter is **not the same variable** as the one in `main`, even though both are called `name`. They live in different scopes.
 
-  ![Output Experiment 2 Question 5](images/P2_Q5.png)
 
 ---
 
@@ -304,7 +291,6 @@ The total price is 2 × 22,000 = Rp44,000. The discount is 50% (promo) + 10% (me
       ```
     * Conclusion: a function with a non-`void` return type **must** return a value on every path, but the caller is free to use or ignore that value.
 
-  ![Output Experiment 3 Question 2b](images/P3_Q2b.png)
 
 * **Question 3:** Enter menu number 7, then 0. What error appears?
   * **Answer:** Menu number 7 gives:
@@ -317,19 +303,15 @@ The total price is 2 × 22,000 = Rp44,000. The discount is 50% (promo) + 10% (me
     ```
     Both happen inside `calculateTotalPrice20`. The array `itemPrices` has 6 elements with valid indexes 0 to 5. Menu 7 becomes index `7 - 1 = 6` and menu 0 becomes index `0 - 1 = -1`, both outside the array. This is a **run-time** error, so the program compiles but crashes when the invalid number is entered.
 
-  ![Output Experiment 3 Question 3, menu 7](images/P3_Q3a.png)
-  ![Output Experiment 3 Question 3, menu 0](images/P3_Q3b.png)
 
 * **Question 4:** Create `calculateDiscount(int total, String promoCode, boolean isMember)`.
   * **Answer:** The function is in the code above. It starts from `discountPercent = 0`, adds 50 for `DISCOUNT50` or 30 for `DISCOUNT30`, adds 10 more for members, and returns `(total * discountPercent) / 100`. The multiplication is done **before** the division. If it were written `total * (discountPercent / 100)`, then `30 / 100` would be `0` in `int` arithmetic and the discount would always be Rp0 (I confirmed this by running that variant). `main` displays the total price, the discount amount, and the total to be paid.
 
-  Non-member with `DISCOUNT30` (Rp30,000 → discount Rp9,000 → pay Rp21,000):
+  Non-member with `DISCOUNT30`: Rp30,000 → discount Rp9,000 → pay Rp21,000.
 
-  ![Output Experiment 3 Question 4, DISCOUNT30](images/P3_Q4a.png)
 
-  Non-member with an unknown promo code, so no promo discount applies:
+  Non-member with an unknown promo code: no promo discount applies, so the discount is Rp0.
 
-  ![Output Experiment 3 Question 4, invalid promo](images/P3_Q4b.png)
 
 #### 2.3.4 Modification Code (Question 3a and 3b)
 `Ex3Q3Cafe20.java` lets the user order several menu items and enter `0` to finish. Menu numbers outside 1 to 6 are rejected with "Menu not available", and the program shows the grand total.
@@ -391,10 +373,9 @@ public class Ex3Q3Cafe20 {
 }
 ```
 
-#### 2.3.5 Modification Running Result / Screenshot
+#### 2.3.5 Modification Running Result
 The order is 2 × Black Coffee (menu 1), 1 × Latte (menu 3), then menu 7 is rejected and `0` ends the order. The grand total is 30,000 + 22,000 = Rp52,000.
 
-![Output Experiment 3 Modification](images/P3M.png)
 
 ---
 
@@ -470,8 +451,6 @@ public class CafeVisitors20 {
     ```
     Two rules: (1) a varargs parameter must be the **last** parameter of the function, and (2) a function can have **only one** varargs parameter.
 
-  ![Output Experiment 4 Question 3a](images/P4_Q3a.png)
-  ![Output Experiment 4 Question 3b](images/P4_Q3b.png)
 
 * **Question 4:** `calculateTotalPurchase(int... prices)`.
   * **Answer:** The function adds all prices in a loop and returns the sum. With 1 argument (15000) the result is **Rp15000**, with 3 arguments (15000, 20000, 12000) it is **Rp47000**, and with 5 arguments (15000, 20000, 22000, 10000, 18000) it is **Rp85000**, as shown in the last three lines of the output above.
@@ -552,13 +531,9 @@ public class CuboidCalculatorFunction20 {
 ```
 
 #### 2.5.2 Running Result / Screenshot
-Input length = 4, width = 3, height = 5. Version without functions:
+Input length = 4, width = 3, height = 5. Both versions print the same result (area 12, volume 60).
 
-![Output Experiment 5 without functions](images/P5_A.png)
 
-Version with functions:
-
-![Output Experiment 5 with functions](images/P5_B.png)
 
 #### 2.5.3 Answers to Questions
 
@@ -599,7 +574,6 @@ public class FunctionTrace20 {
     }
 }
   ```
-  ![Output Experiment 5 Question 2](images/P5_Q2.png)
 
 * **Question 3:** Change the call to `calculateVolume(length, width, height)`.
   * **Answer:** For the input 4, 3, 5 the result is **not different** (still 60). With the swapped call, `height = 4`, `a = 3`, `b = 5`, so the function computes `calculateArea(3, 5) * 4 = 15 * 4 = 60`. The volume is a product of the same three numbers, and multiplication does not depend on order. A function whose result becomes wrong when the order is swapped is `calculateChange(int paid, int price)` which returns `paid - price`: `calculateChange(50000, 35000)` gives **15000**, but `calculateChange(35000, 50000)` gives **-15000** (verified by running). The compiler **cannot** detect this mistake, because both arguments are `int`, so the swapped call is still valid. By contrast, `menu(true, "Andi")` in Experiment 2 is caught at compile time because `boolean` and `String` do not match the parameter types `String` and `boolean`. Clear parameter names and careful calls are the only protection when the types are the same.
@@ -659,8 +633,8 @@ public class CuboidSurface20 {
 }
 ```
 
-#### 2.5.5 Modification Running Result / Screenshot
-![Output Experiment 5 Question 4](images/P5_Q4.png)
+#### 2.5.5 Modification Running Result
+The results for the three cuboids are in the table in the answer to Question 4.
 
 ---
 
@@ -1055,7 +1029,6 @@ public class LaundrySummaryDynamic20 {
 }
 ```
 
-![Output Assignment 3b](images/T3b.png)
 
 The test uses 3 services and 4 days. The top service is Wash & Dry (100 kg), the busiest day is Day 4, and the total income is Rp1,045,000.
 
