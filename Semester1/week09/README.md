@@ -1,4 +1,4 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
 # JOBSHEET 7 - LOOPS
 
@@ -190,13 +190,13 @@ The following is the program output after execution:
 #### 2.2.4 Answers to Questions / Reflection Questions
 
 * **Question 1:** What does the condition `score < 0 || score > 100` mean, and what is the purpose of `continue`?
-  * **Answer:** This condition checks whether the score is outside the range of 0Ã¢â‚¬â€œ100. The `continue` statement skips the remaining statements in the current iteration and moves to the next iteration.
+  * **Answer:** This condition checks whether the score is outside the range of 0â€“100. The `continue` statement skips the remaining statements in the current iteration and moves to the next iteration.
 
 * **Question 2:** Why is `i++` placed at the end? What might happen if it were placed at the beginning?
-  * **Answer:** When placed at the end, the student counter is updated after the current studentÃ¢â‚¬â„¢s score is processed. If placed at the beginning, a student number could be skipped or become inconsistent with the data being processed.
+  * **Answer:** When placed at the end, the student counter is updated after the current studentâ€™s score is processed. If placed at the beginning, a student number could be skipped or become inconsistent with the data being processed.
 
 * **Question 3:** How many times does the loop process data for 19 students?
-  * **Answer:** The program is intended to process 19 valid student score entries. Invalid scores skipped by `continue` are not counted as fully processed student entries. The actual number of iterations still depends on the programÃ¢â‚¬â„¢s code structure.
+  * **Answer:** The program is intended to process 19 valid student score entries. Invalid scores skipped by `continue` are not counted as fully processed student entries. The actual number of iterations still depends on the programâ€™s code structure.
 
 * **Question 4:** What should be done for the modified program?
   * **Answer:**

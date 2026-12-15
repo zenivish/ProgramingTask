@@ -1,6 +1,6 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
-# WEEK 3 â€” OPERATORS, TYPE CASTING & SEQUENTIAL PROGRAMS
+# WEEK 3 — OPERATORS, TYPE CASTING & SEQUENTIAL PROGRAMS
 
 **Student Identity:**
 * **Name:** Mohammad Wisnu

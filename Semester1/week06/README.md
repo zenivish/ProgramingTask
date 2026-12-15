@@ -1,6 +1,6 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
-# JOBSHEET 5 â€” LOGICAL OPERATOR & NESTED IF
+# JOBSHEET 5 — LOGICAL OPERATOR & NESTED IF
 
 **Identitas Mahasiswa:**
 
@@ -25,7 +25,7 @@ Tujuan praktikum:
 
 ## 2. HASIL PERCOBAAN & ANALISIS
 
-### 2.1 Percobaan 1 â€” Pemeriksaan Persyaratan Ujian Tugas Akhir
+### 2.1 Percobaan 1 — Pemeriksaan Persyaratan Ujian Tugas Akhir
 
 Program memeriksa apakah mahasiswa telah menyelesaikan semua tanggungan penalti. Jika sudah, program mengevaluasi jumlah bimbingan dengan kedua supervisor.
 
@@ -96,7 +96,7 @@ public class NestedThesisExamAttendance20 {
 
 ---
 
-### 2.2 Percobaan 2 â€” Operator Logika pada Akses Wi-Fi
+### 2.2 Percobaan 2 — Operator Logika pada Akses Wi-Fi
 
 Program memberikan akses Wi-Fi jika pengguna merupakan mahasiswa atau dosen dan tidak sedang diblokir.
 
@@ -172,7 +172,7 @@ Ekspresi `(isStudent || isLecturer) && !isBlocked` berarti pengguna harus bersta
 
 ---
 
-### 2.3 Percobaan 3 â€” Nested If untuk Akses Laboratorium
+### 2.3 Percobaan 3 — Nested If untuk Akses Laboratorium
 
 Program memberikan akses laboratorium apabila pengguna adalah mahasiswa aktif, tidak sedang terkena sanksi, dan memiliki izin dosen atau berstatus asisten laboratorium.
 
@@ -265,7 +265,7 @@ public class NestedLabAccess20 {
 
 Dua file tugas berikut disertakan berdasarkan source code yang tersedia.
 
-### 3.1 Tugas 1 â€” Diskon Toko Buku dengan Nested If
+### 3.1 Tugas 1 — Diskon Toko Buku dengan Nested If
 
 Program menghitung diskon berdasarkan jenis buku dan jumlah buku yang dibeli. Kode lengkap: [`Task1Jobsheet6.java`](Task1Jobsheet6.java).
 
@@ -280,7 +280,7 @@ Aturan yang diterapkan oleh kode:
 
 ![Output Tugas 1](images/task-1-output.png)
 
-### 3.2 Tugas 2 â€” Seleksi Kandidat Asisten Laboratorium
+### 3.2 Tugas 2 — Seleksi Kandidat Asisten Laboratorium
 
 Program memeriksa status mahasiswa, sanksi akademik, nilai Dasar Pemrograman atau sertifikat kompetensi, lalu nilai wawancara. Kode lengkap: [`Task2AssistantSelection20.java`](Task2AssistantSelection20.java).
 

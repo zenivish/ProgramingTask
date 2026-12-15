@@ -1,6 +1,6 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
-# WEEK 4 â€” SEQUENTIAL PRACTICE & QUIZ PREPARATION
+# WEEK 4 — SEQUENTIAL PRACTICE & QUIZ PREPARATION
 
 **Student Identity:**
 * **Name:** Mohammad Wisnu

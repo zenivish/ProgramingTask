@@ -1,6 +1,6 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
-# WEEK 1 â€” INTRODUCTION TO JAVA & ALGORITHMIC LOGIC
+# WEEK 1 — INTRODUCTION TO JAVA & ALGORITHMIC LOGIC
 
 **Student Identity:**
 * **Name:** Mohammad Wisnu

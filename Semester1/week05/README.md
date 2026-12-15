@@ -1,4 +1,4 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
 # JOBSHEET 4 - PEMILIHAN 1
 
@@ -444,24 +444,24 @@ Melalui percobaan dan tugas mandiri pada Jobsheet 4, dapat dipahami bahwa pemili
 
 ```text
 week05/
-â”œâ”€â”€ README.md
-â”œâ”€â”€ PemilihanIf20.java
-â”œâ”€â”€ PemilihanSwitch20.java
-â”œâ”€â”€ PemilihanElif20.java
-â”œâ”€â”€ PemilihanIfTernary20.java
-â”œâ”€â”€ Tugas2Pemilihan20.java
-â”œâ”€â”€ TugasParkir20.java
-â”œâ”€â”€ TugasAntrean20.java
-â””â”€â”€ images/
-    â”œâ”€â”€ image1.png
-    â”œâ”€â”€ image2.png
-    â”œâ”€â”€ image3.png
-    â”œâ”€â”€ image4.png
-    â”œâ”€â”€ image5.png
-    â”œâ”€â”€ image6.png
-    â”œâ”€â”€ image7.png
-    â”œâ”€â”€ image8.png
-    â””â”€â”€ image9.png
+├── README.md
+├── PemilihanIf20.java
+├── PemilihanSwitch20.java
+├── PemilihanElif20.java
+├── PemilihanIfTernary20.java
+├── Tugas2Pemilihan20.java
+├── TugasParkir20.java
+├── TugasAntrean20.java
+└── images/
+    ├── image1.png
+    ├── image2.png
+    ├── image3.png
+    ├── image4.png
+    ├── image5.png
+    ├── image6.png
+    ├── image7.png
+    ├── image8.png
+    └── image9.png
 ```
 
 > **Catatan:** Semua gambar disimpan di subfolder `images/` menggunakan relative path (`images/image1.png`) agar tetap tampil di GitHub maupun pratinjau lokal.

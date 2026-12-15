@@ -1,4 +1,4 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
 # JOBSHEET 6 - CASE STUDY: SELECTION STRUCTURES WITH GIT AND GITHUB
 
@@ -44,7 +44,7 @@ This experiment creates a GitHub repository, clones it to the computer using VS 
 
 ---
 
-### 2.2 Experiment 2: Case Study 1 â€“ Basic Selection
+### 2.2 Experiment 2: Case Study 1 – Basic Selection
 
 Senja Coffee Shop sells Palm Sugar Milk Coffee for Rp18,000 per cup. A 10% discount is given when the purchase total is at least Rp100,000. The cashier program calculates the purchase total, discount, payment, and change.
 
@@ -118,7 +118,7 @@ public class StudiKasus120 {
 
 ---
 
-### 2.3 Experiment 3: Case Study 2 â€“ Nested Selection
+### 2.3 Experiment 3: Case Study 2 – Nested Selection
 
 This program checks whether a student is eligible to receive award funds. Eligibility depends on the activity type, competition rank or PKM funding status, and whether all four required documents have been uploaded.
 
@@ -259,7 +259,7 @@ Do not claim a test passed unless you have run it and checked the output.
 
 #### 2.4.3 Cross-Testing Procedure
 
-1. The repository owner opens the repository on GitHub and goes to **Settings â†’ Collaborators**.
+1. The repository owner opens the repository on GitHub and goes to **Settings → Collaborators**.
 2. The owner adds the classmate using their GitHub username.
 3. The invited student accepts the invitation sent by GitHub.
 4. The invited student copies the repository HTTPS URL and clones it in VS Code.
@@ -302,7 +302,7 @@ I also practiced using Git and GitHub through VS Code to create a repository, cl
 
 1. Open the GitHub invitation and click **Accept invitation**.
 2. Open the repository shared by your classmate.
-3. Click **Code â†’ HTTPS â†’ Copy URL**.
+3. Click **Code → HTTPS → Copy URL**.
 4. Open VS Code and choose **Clone Git Repository**.
 5. Paste the copied URL, select a destination folder, and open the cloned repository.
 6. If prompted, select **Yes, I trust the authors**.
@@ -321,13 +321,13 @@ I also practiced using Git and GitHub through VS Code to create a repository, cl
 2. Click the **+** beside `README.md` to stage the change.
 3. Enter a commit message, for example: `Test results for SK2 by Wisnu`.
 4. Click **Commit**.
-5. Click **... â†’ Push**, or **Sync Changes** if available.
+5. Click **... → Push**, or **Sync Changes** if available.
 6. Tell the repository owner that the test results have been pushed.
 
 ### E. Pull the Classmate's Changes (Repository Owner)
 
 1. Open your repository in VS Code.
-2. Click **... â†’ Pull** in Source Control, or use **Sync Changes**.
+2. Click **... → Pull** in Source Control, or use **Sync Changes**.
 3. Open `README.md` and confirm the test results are present.
 4. Check the **Commits** page on GitHub to verify the classmate's commit.
 5. If a test reveals an error, fix the program, commit the correction, and push it.

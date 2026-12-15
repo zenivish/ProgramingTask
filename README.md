@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hero-banner.svg" alt="ProgramingTask â€” Polinema Informatics Engineering Archive (Semesters 01â€“08)" width="100%" />
+  <img src="assets/hero-banner.svg" alt="ProgramingTask — Polinema Informatics Engineering Archive (Semesters 01–08)" width="100%" />
 </div>
 
 <div align="center">
@@ -18,7 +18,7 @@
 
 <br />
 
-> **Academic Programming Archive â€” Politeknik Negeri Malang**  
+> **Academic Programming Archive — Politeknik Negeri Malang**  
 > Structured multi-semester repository storing weekly jobsheets, lab experiments, case studies, and verified terminal outputs by **Mohammad Wisnu** (`264107020193`, Class **TI-1I / No. 20**), **D-IV Teknik Informatika**.
 
 <br />
@@ -27,7 +27,7 @@
   <img src="assets/divider.svg" alt="" width="100%" />
 </div>
 
-## Semester Roadmap (`Semester1` â€“ `Semester8`)
+## Semester Roadmap (`Semester1` – `Semester8`)
 
 <div align="center">
   <img src="assets/semester-roadmap.svg" alt="8-Semester Academic Progression Roadmap" width="100%" />
@@ -39,14 +39,14 @@ Every semester lives in its own top-level directory (`Semester1/` through `Semes
 
 | Semester | Directory | Focus / Coursework | Weekly Modules | Files | Status | Overview |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **01** | [`Semester1/`](Semester1/) | **Dasar Pemrograman** *(Java SE)* | `week01` â€“ `week16` (`14`) | `98` `.java` Â· `75` `.png` | `Complete` | [Open Semester 1](Semester1/README.md) |
-| **02** | [`Semester2/`](Semester2/) | Upcoming Semester 2 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester2/README.md) |
-| **03** | [`Semester3/`](Semester3/) | Upcoming Semester 3 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester3/README.md) |
-| **04** | [`Semester4/`](Semester4/) | Upcoming Semester 4 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester4/README.md) |
-| **05** | [`Semester5/`](Semester5/) | Upcoming Semester 5 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester5/README.md) |
-| **06** | [`Semester6/`](Semester6/) | Upcoming Semester 6 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester6/README.md) |
-| **07** | [`Semester7/`](Semester7/) | Upcoming Semester 7 Jobsheets | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester7/README.md) |
-| **08** | [`Semester8/`](Semester8/) | Upcoming Semester 8 / Final Archive | `week01/` ... | â€” | `Scheduled` | [Placeholder](Semester8/README.md) |
+| **01** | [`Semester1/`](Semester1/) | **Dasar Pemrograman** *(Java SE)* | `week01` – `week16` (`14`) | `98` `.java` · `75` `.png` | `Complete` | [Open Semester 1](Semester1/README.md) |
+| **02** | [`Semester2/`](Semester2/) | Upcoming Semester 2 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester2/README.md) |
+| **03** | [`Semester3/`](Semester3/) | Upcoming Semester 3 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester3/README.md) |
+| **04** | [`Semester4/`](Semester4/) | Upcoming Semester 4 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester4/README.md) |
+| **05** | [`Semester5/`](Semester5/) | Upcoming Semester 5 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester5/README.md) |
+| **06** | [`Semester6/`](Semester6/) | Upcoming Semester 6 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester6/README.md) |
+| **07** | [`Semester7/`](Semester7/) | Upcoming Semester 7 Jobsheets | `week01/` ... | — | `Scheduled` | [Placeholder](Semester7/README.md) |
+| **08** | [`Semester8/`](Semester8/) | Upcoming Semester 8 / Final Archive | `week01/` ... | — | `Scheduled` | [Placeholder](Semester8/README.md) |
 
 ---
 
@@ -54,51 +54,51 @@ Every semester lives in its own top-level directory (`Semester1/` through `Semes
 
 ```text
 ProgramingTask/
-â”œâ”€â”€ README.md                  # Main multi-semester archive overview
-â”œâ”€â”€ .gitignore                 # Excludes compiled bytecode (*.class, out/) & IDE state
-â”œâ”€â”€ assets/                    # Animated SVG telemetry & roadmap visuals
-â”œâ”€â”€ Semester1/                 # Dasar Pemrograman (Java SE Â· 14 weeks Â· 98 files)
-â”‚   â”œâ”€â”€ README.md              # Full Semester 1 syllabus, module matrix & source index
-â”‚   â”œâ”€â”€ assets/                # Semester 1 SVG visuals
-â”‚   â”œâ”€â”€ week01/ .. week04/       # Foundations: I/O, variables, operators, quiz practice
-â”‚   â”œâ”€â”€ week05/ .. week07/       # Control flow: branching, logical gates & case studies
-â”‚   â”œâ”€â”€ week09/ .. week10/      # Iteration: loops & nested pattern matrices
-â”‚   â”œâ”€â”€ week12/ .. week13/     # Data structures: 1D & 2D arrays
-â”‚   â””â”€â”€ week14/ .. week16/     # Modularization: static functions, synthesis & recursion
-â”œâ”€â”€ Semester2/                 # Prepared for Semester 2 weekly jobsheets
-â”œâ”€â”€ ...
-â””â”€â”€ Semester8/                 # Prepared for Semester 8 weekly jobsheets
+├── README.md                  # Main multi-semester archive overview
+├── .gitignore                 # Excludes compiled bytecode (*.class, out/) & IDE state
+├── assets/                    # Animated SVG telemetry & roadmap visuals
+├── Semester1/                 # Dasar Pemrograman (Java SE · 14 weeks · 98 files)
+│   ├── README.md              # Full Semester 1 syllabus, module matrix & source index
+│   ├── assets/                # Semester 1 SVG visuals
+│   ├── week01/ .. week04/       # Foundations: I/O, variables, operators, quiz practice
+│   ├── week05/ .. week07/       # Control flow: branching, logical gates & case studies
+│   ├── week09/ .. week10/      # Iteration: loops & nested pattern matrices
+│   ├── week12/ .. week13/     # Data structures: 1D & 2D arrays
+│   └── week14/ .. week16/     # Modularization: static functions, synthesis & recursion
+├── Semester2/                 # Prepared for Semester 2 weekly jobsheets
+├── ...
+└── Semester8/                 # Prepared for Semester 8 weekly jobsheets
 ```
 
 ---
 
 ## Semester 1 Highlights
 
-Representative terminal outputs captured from **Semester 1** lab executions â€” full documentation and all 98 source links are indexed in [`Semester1/README.md`](Semester1/README.md).
+Representative terminal outputs captured from **Semester 1** lab executions — full documentation and all 98 source links are indexed in [`Semester1/README.md`](Semester1/README.md).
 
 <table align="center">
   <tr>
     <td align="center" width="50%">
       <img src="Semester1/week10/images/Assignment2.png" alt="Nested Loop Multiplication Matrix" width="380" />
       <br />
-      <sub><strong>Week 10 Â· Nested Iteration</strong> â€” <code>Assignment2.java</code> multiplication matrix</sub>
+      <sub><strong>Week 10 · Nested Iteration</strong> — <code>Assignment2.java</code> multiplication matrix</sub>
     </td>
     <td align="center" width="50%">
       <img src="Semester1/week12/images/T2.png" alt="Campus Cafe Menu and Order Summary" width="380" />
       <br />
-      <sub><strong>Week 12 Â· 1D Arrays</strong> â€” <code>Assignment2.java</code> cafe search &amp; billing</sub>
+      <sub><strong>Week 12 · 1D Arrays</strong> — <code>Assignment2.java</code> cafe search &amp; billing</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="Semester1/week13/images/P4M.png" alt="SIAKAD 2D Score Matrix" width="380" />
       <br />
-      <sub><strong>Week 13 Â· 2D Matrix</strong> â€” <code>SIAKAD20Modif1.java</code> student &amp; course averages</sub>
+      <sub><strong>Week 13 · 2D Matrix</strong> — <code>SIAKAD20Modif1.java</code> student &amp; course averages</sub>
     </td>
     <td align="center" width="50%">
       <img src="Semester1/week14/images/T3a.png" alt="Dynamic Laundry Summary" width="380" />
       <br />
-      <sub><strong>Week 14 Â· Static Functions</strong> â€” <code>LaundrySummaryDynamic20.java</code> revenue report</sub>
+      <sub><strong>Week 14 · Static Functions</strong> — <code>LaundrySummaryDynamic20.java</code> revenue report</sub>
     </td>
   </tr>
 </table>
@@ -128,5 +128,5 @@ javac -d out week01/*.java week02/*.java week03/*.java week04/*.java week05/*.ja
 <br />
 
 <div align="center">
-  <img src="assets/footer-banner.svg" alt="Mohammad Wisnu â€” 264107020193 â€” TI-1I Politeknik Negeri Malang" width="100%" />
+  <img src="assets/footer-banner.svg" alt="Mohammad Wisnu — 264107020193 — TI-1I Politeknik Negeri Malang" width="100%" />
 </div>

@@ -1,6 +1,6 @@
-> [â† Semester 1 Overview](../README.md) Â· [Main Archive](../../README.md)
+> [← Semester 1 Overview](../README.md) · [Main Archive](../../README.md)
 
-# WEEK 2 â€” VARIABLES, DATA TYPES & BASIC ARITHMETIC
+# WEEK 2 — VARIABLES, DATA TYPES & BASIC ARITHMETIC
 
 **Student Identity:**
 * **Name:** Mohammad Wisnu
