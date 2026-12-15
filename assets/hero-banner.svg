@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="370" role="img" aria-label="ProgramingTask — Polinema Informatics Engineering Archive">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="370" role="img" aria-label="ProgramingTask â€” Polinema Informatics Engineering Archive">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070B12"/>
@@ -97,7 +97,7 @@
       <circle cx="56" cy="32" r="4" fill="#34D399" class="pulse-ring"/>
       <circle cx="56" cy="32" r="3.5" fill="#34D399" class="pulse-dot"/>
       <text x="74" y="36" fill="#94A3B8" font-size="11.5" font-weight="600" letter-spacing="1.6" class="mono">POLITEKNIK NEGERI MALANG // D-IV TEKNIK INFORMATIKA</text>
-      <text x="1144" y="36" text-anchor="end" fill="#64748B" font-size="11.5" font-weight="600" letter-spacing="1.4" class="mono">SEMESTERS 01–08 · TI-1I</text>
+      <text x="1144" y="36" text-anchor="end" fill="#64748B" font-size="11.5" font-weight="600" letter-spacing="1.4" class="mono">SEMESTERS 01â€“08 Â· TI-1I</text>
     </g>
 
     <!-- Left Editorial Column -->
@@ -110,7 +110,7 @@
       <rect x="2" y="102" width="118" height="3.5" rx="1.75" fill="url(#titleAccent)" class="accent-bar"/>
 
       <text x="0" y="138" fill="#94A3B8" font-size="15.5" font-weight="400" class="sans">Multi-semester coursework archive organized by semester and</text>
-      <text x="0" y="161" fill="#94A3B8" font-size="15.5" font-weight="400" class="sans">weekly jobsheets — source code, lab reports &amp; verified outputs.</text>
+      <text x="0" y="161" fill="#94A3B8" font-size="15.5" font-weight="400" class="sans">weekly jobsheets â€” source code, lab reports &amp; verified outputs.</text>
 
       <!-- Metadata chips -->
       <g transform="translate(0, 194)">
@@ -153,15 +153,15 @@
 
         <line x1="700" y1="145" x2="700" y2="270" stroke="#334155" stroke-width="1.2"/>
         <line x1="700" y1="157" x2="716" y2="157" stroke="#F89820" stroke-width="1.5" class="tree-dash"/>
-        <text x="722" y="161" fill="#FBBF24" font-weight="700">Semester1/ <tspan fill="#94A3B8" font-weight="400">week1..week16</tspan></text>
+        <text x="722" y="161" fill="#FBBF24" font-weight="700">Semester1/ <tspan fill="#94A3B8" font-weight="400">week01..week16</tspan></text>
         <text x="1122" y="161" text-anchor="end" fill="#34D399" font-size="11" font-weight="700">ACTIVE</text>
 
         <line x1="700" y1="184" x2="716" y2="184" stroke="#334155" stroke-width="1.2"/>
-        <text x="722" y="188" fill="#CBD5E1">Semester2/ <tspan fill="#64748B">week1..weekN</tspan></text>
+        <text x="722" y="188" fill="#CBD5E1">Semester2/ <tspan fill="#64748B">week01..weekN</tspan></text>
         <text x="1122" y="188" text-anchor="end" fill="#64748B" font-size="11">QUEUED</text>
 
         <line x1="700" y1="210" x2="716" y2="210" stroke="#334155" stroke-width="1.2"/>
-        <text x="722" y="214" fill="#CBD5E1">Semester3/ <tspan fill="#64748B">week1..weekN</tspan></text>
+        <text x="722" y="214" fill="#CBD5E1">Semester3/ <tspan fill="#64748B">week01..weekN</tspan></text>
         <text x="1122" y="214" text-anchor="end" fill="#64748B" font-size="11">QUEUED</text>
 
         <line x1="700" y1="236" x2="716" y2="236" stroke="#334155" stroke-width="1.2"/>
@@ -175,7 +175,7 @@
 
       <!-- Terminal Prompt Strip -->
       <rect x="682" y="282" width="450" height="36" rx="8" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
-      <text x="696" y="304.5" fill="#34D399" font-size="11.5" font-weight="600" class="mono">$ <tspan fill="#94A3B8">javac -d out Semester1/week*/*.java</tspan> <tspan fill="#34D399">✓ 98 OK</tspan></text>
+      <text x="696" y="304.5" fill="#34D399" font-size="11.5" font-weight="600" class="mono">$ <tspan fill="#94A3B8">javac -d out Semester1/week*/*.java</tspan> <tspan fill="#34D399">âœ“ 98 OK</tspan></text>
       <rect x="1038" y="293" width="7" height="14" rx="1" fill="#38BDF8" class="cursor"/>
     </g>
 
