@@ -525,32 +525,32 @@ public class CuboidCalculatorFunction20 {
 * **Question 1:** Is the output the same? Describe the execution order.
   * **Answer:** **Yes**, both versions print an area of **12** and a volume of **60**. In the version with functions the order is: (1) the program starts in `main`, (2) it reads length = 4, width = 3, and height = 5, (3) `calculateArea(4, 3)` is called, returns 12, and `area` is printed, (4) `calculateVolume(5, 4, 3)` is called, (5) inside it, `calculateArea(4, 3)` is called again and returns 12, (6) `calculateVolume` multiplies 12 × 5 = 60 and returns it to `main`, and (7) `volume` is printed. `calculateArea` is therefore called **twice** in total, once from `main` and once from `calculateVolume`.
 
-* **Question 2:** Output of `FunctionTrace`.
+* * **Question 2:** Output of `FunctionTrace`.
   * **Answer:** The output is:
     ```
     8 6 4 2 
     3 1 
     ```
     Line 18: `multiplyByTwo(3)` returns 6, so `a = 6`. Line 19: the argument `multiplyByTwo(1)` is evaluated first and gives 2, then `add(6, 2)` returns 8, so `b = 8`. Line 20: `display(8)` counts down by 2 and prints `8 6 4 2`. Line 21: the innermost call `add(b, -a)` is `add(8, -6) = 2`, then `+ 1` gives 3, and `display(3)` prints `3 1`. Calls inside an argument are always evaluated first, and their results are passed to the outer call.
-
-  ```java
+ 
+```java
 package week14;
 public class FunctionTrace20 {
     static int multiplyByTwo(int x) {
         return x * 2;
     }
-
+ 
     static int add(int a, int b) {
         return a + b;
     }
-
+ 
     static void display(int n) {
         for (int i = n; i > 0; i -= 2) {
             System.out.print(i + " ");
         }
         System.out.println();
     }
-
+ 
     public static void main(String[] args) {
         int a = multiplyByTwo(3);
         int b = add(a, multiplyByTwo(1));
@@ -558,7 +558,7 @@ public class FunctionTrace20 {
         display(add(b, -a) + 1);
     }
 }
-  ```
+```
 
 * **Question 3:** Change the call to `calculateVolume(length, width, height)`.
   * **Answer:** For the input 4, 3, 5 the result is **not different** (still 60). With the swapped call, `height = 4`, `a = 3`, `b = 5`, so the function computes `calculateArea(3, 5) * 4 = 15 * 4 = 60`. The volume is a product of the same three numbers, and multiplication does not depend on order. A function whose result becomes wrong when the order is swapped is `calculateChange(int paid, int price)` which returns `paid - price`: `calculateChange(50000, 35000)` gives **15000**, but `calculateChange(35000, 50000)` gives **-15000** (verified by running). The compiler **cannot** detect this mistake, because both arguments are `int`, so the swapped call is still valid. By contrast, `menu(true, "Andi")` in Experiment 2 is caught at compile time because `boolean` and `String` do not match the parameter types `String` and `boolean`. Clear parameter names and careful calls are the only protection when the types are the same.
@@ -575,6 +575,7 @@ public class FunctionTrace20 {
     The version **with functions** is more concise for repeated calculations and easier to fix. Each formula is written in one place and called for every cuboid. If a formula is wrong, one edit fixes every result. In the version without functions, the same formulas would be copied for each cuboid, so the code grows with every cuboid and a wrong formula must be corrected in every copy, with a risk of missing one. For a single small calculation the version without functions can be shorter, but it does not scale.
 
 #### 2.5.4 Modification Code (Question 4)
+
 ```java
 package week14;
 import java.util.Scanner;
