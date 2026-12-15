@@ -209,13 +209,7 @@ public class Employee20 {
 
 #### 2.2.2 Running Result / Screenshot Output
 
-Using the example data from the jobsheet (Sari and Joko):
-
 ![Output Assignment 2](images/T2.png)
-
-Entering invalid hours (`13` and `-1`) on day 2:
-
-![Output Assignment 2 - invalid hours](images/T2_invalid.png)
 
 #### 2.2.3 Analysis
 
@@ -348,10 +342,6 @@ public class StudentGrade20 {
 Two students, with one invalid Assignment 1 score (`101`) for the second student:
 
 ![Output Assignment 3](images/T3.png)
-
-Boundary case where `FG` is exactly 50.0:
-
-![Output Assignment 3 - boundary](images/T3_boundary.png)
 
 #### 2.3.3 Analysis
 

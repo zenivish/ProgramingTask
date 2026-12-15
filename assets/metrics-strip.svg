@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 124" width="100%" height="124" role="img" aria-label="Repository Telemetry Metrics">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B101B"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      @keyframes barPulse1 { 0%, 100% { height: 14px; y: 24px; } 50% { height: 24px; y: 14px; } }
+      @keyframes barPulse2 { 0%, 100% { height: 22px; y: 16px; } 50% { height: 12px; y: 26px; } }
+      @keyframes barPulse3 { 0%, 100% { height: 18px; y: 20px; } 50% { height: 28px; y: 10px; } }
+      @keyframes ringSweep { 0% { stroke-dashoffset: 75; } 50% { stroke-dashoffset: 18; } 100% { stroke-dashoffset: 75; } }
+      @keyframes nodeGlow { 0%, 100% { opacity: 0.45; r: 3.5; } 50% { opacity: 1; r: 5; } }
+
+      .b1 { animation: barPulse1 2.6s ease-in-out infinite; }
+      .b2 { animation: barPulse2 2.6s ease-in-out infinite 0.3s; }
+      .b3 { animation: barPulse3 2.6s ease-in-out infinite 0.6s; }
+      .arc { animation: ringSweep 4.5s ease-in-out infinite; }
+      .ng1 { animation: nodeGlow 2.4s ease-in-out infinite; }
+      .ng2 { animation: nodeGlow 2.4s ease-in-out infinite 0.8s; }
+      .ng3 { animation: nodeGlow 2.4s ease-in-out infinite 1.6s; }
+    </style>
+  </defs>
+
+  <!-- Card 1: Weekly Modules -->
+  <g transform="translate(0, 4)">
+    <rect width="282" height="116" rx="14" fill="url(#cardBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="16" y="0" width="64" height="2.5" rx="1.25" fill="#F89820"/>
+    <text x="24" y="34" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">WEEKLY MODULES</text>
+    <text x="24" y="76" fill="#F8FAFC" font-size="34" font-weight="800" class="sans">10</text>
+    <text x="24" y="99" fill="#64748B" font-size="12" class="sans">Week 05 through Week 16</text>
+    <!-- Animated progress ring -->
+    <g transform="translate(232, 58)">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#1E293B" stroke-width="4"/>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#F89820" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="22" transform="rotate(-90)" class="arc"/>
+      <text x="0" y="4" text-anchor="middle" fill="#FBBF24" font-size="10" font-weight="700" class="mono">S1</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Java Programs -->
+  <g transform="translate(306, 4)">
+    <rect width="282" height="116" rx="14" fill="url(#cardBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="16" y="0" width="64" height="2.5" rx="1.25" fill="#38BDF8"/>
+    <text x="24" y="34" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">JAVA PROGRAMS</text>
+    <text x="24" y="76" fill="#F8FAFC" font-size="34" font-weight="800" class="sans">78</text>
+    <text x="24" y="99" fill="#64748B" font-size="12" class="sans">Experiments &amp; assignments</text>
+    <!-- Animated equalizer bars -->
+    <g transform="translate(212, 36)">
+      <rect x="0" y="24" width="6" height="14" rx="3" fill="#38BDF8" fill-opacity="0.7" class="b1"/>
+      <rect x="11" y="16" width="6" height="22" rx="3" fill="#38BDF8" class="b2"/>
+      <rect x="22" y="20" width="6" height="18" rx="3" fill="#7DD3FC" class="b3"/>
+      <rect x="33" y="12" width="6" height="26" rx="3" fill="#38BDF8" fill-opacity="0.85" class="b1"/>
+    </g>
+  </g>
+
+  <!-- Card 3: Output Captures -->
+  <g transform="translate(612, 4)">
+    <rect width="282" height="116" rx="14" fill="url(#cardBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="16" y="0" width="64" height="2.5" rx="1.25" fill="#34D399"/>
+    <text x="24" y="34" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">OUTPUT CAPTURES</text>
+    <text x="24" y="76" fill="#F8FAFC" font-size="34" font-weight="800" class="sans">66</text>
+    <text x="24" y="99" fill="#64748B" font-size="12" class="sans">Documented PNG runs</text>
+    <!-- Viewfinder icon -->
+    <g transform="translate(214, 40)" stroke="#34D399" stroke-width="2" fill="none">
+      <path d="M0 10 L0 0 L10 0"/>
+      <path d="M26 0 L36 0 L36 10"/>
+      <path d="M36 26 L36 36 L26 36"/>
+      <path d="M10 36 L0 36 L0 26"/>
+      <circle cx="18" cy="18" r="4" fill="#34D399" stroke="none" class="ng1"/>
+    </g>
+  </g>
+
+  <!-- Card 4: Git Commits -->
+  <g transform="translate(918, 4)">
+    <rect width="282" height="116" rx="14" fill="url(#cardBg)" stroke="#243044" stroke-width="1.2"/>
+    <rect x="16" y="0" width="64" height="2.5" rx="1.25" fill="#A78BFA"/>
+    <text x="24" y="34" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">GIT COMMITS</text>
+    <text x="24" y="76" fill="#F8FAFC" font-size="34" font-weight="800" class="sans">56</text>
+    <text x="24" y="99" fill="#64748B" font-size="12" class="sans">Tracked semester progress</text>
+    <!-- Animated commit graph -->
+    <g transform="translate(206, 58)">
+      <line x1="0" y1="0" x2="48" y2="0" stroke="#4C1D95" stroke-width="2.5"/>
+      <circle cx="4" cy="0" r="4" fill="#A78BFA" class="ng1"/>
+      <circle cx="24" cy="0" r="4" fill="#C4B5FD" class="ng2"/>
+      <circle cx="44" cy="0" r="4" fill="#A78BFA" class="ng3"/>
+    </g>
+  </g>
+</svg>
