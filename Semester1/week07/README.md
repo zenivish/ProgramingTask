@@ -248,14 +248,14 @@ Replace the sample rows below with the actual results from testing your classmat
 Do not claim a test passed unless you have run it and checked the output.
 -->
 
-**Test Results for Case Study 2 by [Naufal]**
+**Test Results for Case Study 2 by Muhamad Dzaky Ammar Naufal**
 
 | No. | Activity Type | Documents | Rank / Funding | Actual Output | Correct? |
 |---:|---|---:|---|---|---|
-| 1 | BAKORMA | 3 | Rank 1 | [Enter observed output] | [Yes/No] |
-| 2 | Mandiri | 4 | Rank 0 | [Enter observed output] | [Yes/No] |
-| 3 | PKM | 4 | Approved (1) | [Enter observed output] | [Yes/No] |
-| 4 | Lainnya | 4 | Not requested | [Enter observed output] | [Yes/No] |
+| 1 | BAKORMA | 3 | Rank 1 | `Not eligible to receive the award fund.` `Documents are incomplete.` `Missing documents: 1` | Yes |
+| 2 | Mandiri | Not requested | Rank 0 | `Not eligible to receive the award fund.` `The rank requirement is not met: only ranks 1, 2, or 3 are eligible.` | Yes |
+| 3 | PKM | 4 | Approved (1) | `Eligible to receive the award fund.` `The PKM proposal is approved for funding.` | Yes |
+| 4 | Others | Not requested | Not requested | `Not eligible to receive the award fund.` `The activity type is not included in the requirements.` | Yes |
 
 #### 2.4.3 Cross-Testing Procedure
 
@@ -273,8 +273,8 @@ Do not claim a test passed unless you have run it and checked the output.
 #### 2.4.4 Collaboration Notes
 
 * **Classmate's name:** [Muhamad Dzaky Ammar Naufal]
-* **Classmate's GitHub username:** [Fill in]
-* **Classmate's repository URL:** [Paste URL]
+* **Classmate's GitHub username:** [dzkyamm]
+* **Classmate's repository URL:** [https://github.com/dzkyamm]
 * **Commit message used for test results:** `Test results for SK2 by [Name]`
 
 ---
