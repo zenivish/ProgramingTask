@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 108" width="1200" height="108" role="img" aria-label="ProgramingTask Colophon: Mohammad Wisnu, Politeknik Negeri Malang">
+  <defs>
+    <style>
+      :root {
+        --bg-sheet: #F8FAFC;
+        --bg-panel: #FFFFFF;
+        --border: #CBD5E1;
+        --border-strong: #94A3B8;
+        --ink-1: #0F172A;
+        --ink-2: #334155;
+        --ink-3: #475569;
+        --cobalt: #1D4ED8;
+        --teal: #0F766E;
+        --amber-line: #D97706;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-sheet: #0B111E;
+          --bg-panel: #101829;
+          --border: #24324A;
+          --border-strong: #334155;
+          --ink-1: #F1F5F9;
+          --ink-2: #CBD5E1;
+          --ink-3: #94A3B8;
+          --cobalt: #60A5FA;
+          --teal: #2DD4BF;
+          --amber-line: #F59E0B;
+        }
+      }
+
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .sheet { fill: var(--bg-sheet); }
+      .panel { fill: var(--bg-panel); stroke: var(--border); stroke-width: 1.25; }
+      .rule { stroke: var(--border); stroke-width: 1; }
+      .rule-strong { stroke: var(--border-strong); stroke-width: 1.25; }
+      .ink-1 { fill: var(--ink-1); }
+      .ink-2 { fill: var(--ink-2); }
+      .ink-3 { fill: var(--ink-3); }
+      .cobalt { fill: var(--cobalt); }
+      .teal { fill: var(--teal); }
+
+      @keyframes calibrateSweep {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(1040px); opacity: 0; }
+      }
+
+      .sweep-needle { fill: var(--amber-line); opacity: 0; animation: calibrateSweep 3.6s ease-in-out 0.4s 1 forwards; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sweep-needle { opacity: 0; animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="108" rx="8" class="sheet"/>
+  <rect x="10" y="10" width="1180" height="88" rx="4" fill="none" class="rule-strong"/>
+
+  <!-- Left Title Block -->
+  <text x="34" y="34" font-size="10.5" font-weight="700" class="mono cobalt">COLOPHON // POLINEMA INFORMATICS ARCHIVE</text>
+  <text x="34" y="61" font-size="21" font-weight="800" class="sans ink-1">Mohammad Wisnu <tspan font-size="14" font-weight="700" class="mono ink-3">· 264107020193</tspan></text>
+  <text x="34" y="82" font-size="12.5" class="sans ink-2">D-IV Teknik Informatika (Class TI-1I) · Politeknik Negeri Malang</text>
+
+  <!-- Right Stamp Cells -->
+  <g transform="translate(778, 22)" font-size="10.5" class="mono">
+    <rect x="0" y="0" width="126" height="58" rx="3" class="panel"/>
+    <text x="12" y="21" font-weight="700" class="ink-3">SHEET</text>
+    <text x="12" y="42" font-weight="700" class="ink-1">01 OF 01</text>
+
+    <rect x="136" y="0" width="126" height="58" rx="3" class="panel"/>
+    <text x="148" y="21" font-weight="700" class="ink-3">COMPILER</text>
+    <text x="148" y="42" font-weight="700" class="teal">JDK 26.0.2.1</text>
+
+    <rect x="272" y="0" width="122" height="58" rx="3" class="panel"/>
+    <text x="284" y="21" font-weight="700" class="ink-3">DIAL</text>
+    <text x="284" y="42" font-weight="700" class="cobalt">E2 / R3 / M2</text>
+  </g>
+
+  <!-- Bottom Calibration Trace -->
+  <line x1="34" y1="98" x2="1166" y2="98" class="rule"/>
+  <rect x="34" y="96.5" width="96" height="3" rx="1.5" class="sweep-needle"/>
+</svg>
