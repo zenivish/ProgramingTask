@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="370" role="img" aria-label="ProgramingTask — Polinema Informatics Engineering Archive">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B12"/>
+      <stop offset="55%" stop-color="#0D1320"/>
+      <stop offset="100%" stop-color="#080E18"/>
+    </linearGradient>
+
+    <radialGradient id="amberGlow" cx="16%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#F89820" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#F89820" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#F89820" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyanGlow" cx="86%" cy="80%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F89820"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="47%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="53%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#334155" fill-opacity="0.45"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="370" rx="20"/>
+    </clipPath>
+
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+      @keyframes pulseRing {
+        0% { opacity: 0.75; r: 4px; }
+        100% { opacity: 0; r: 12px; }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes sheenSweep {
+        0% { transform: translateX(-1100px); }
+        38%, 100% { transform: translateX(1300px); }
+      }
+      @keyframes barGrow {
+        0%, 100% { width: 118px; }
+        50% { width: 172px; }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+
+      .float-card { animation: floatSlow 7s ease-in-out infinite; }
+      .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+      .pulse-ring { animation: pulseRing 2.2s ease-out infinite; }
+      .cursor { animation: blinkCursor 1s steps(1, end) infinite; }
+      .sheen { animation: sheenSweep 8.5s ease-in-out infinite; }
+      .accent-bar { animation: barGrow 5s ease-in-out infinite; }
+      .tree-dash { stroke-dasharray: 4 4; animation: dashFlow 1.6s linear infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="370" fill="url(#bgGrad)"/>
+    <rect width="1200" height="370" fill="url(#dotGrid)"/>
+    <rect width="1200" height="370" fill="url(#amberGlow)"/>
+    <rect width="1200" height="370" fill="url(#cyanGlow)"/>
+
+    <!-- Blueprint grid lines -->
+    <line x1="0" y1="60" x2="1200" y2="60" stroke="#1E293B" stroke-width="1"/>
+    <line x1="636" y1="60" x2="636" y2="370" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Top Status Bar -->
+    <g>
+      <circle cx="56" cy="32" r="4" fill="#34D399" class="pulse-ring"/>
+      <circle cx="56" cy="32" r="3.5" fill="#34D399" class="pulse-dot"/>
+      <text x="74" y="36" fill="#94A3B8" font-size="11.5" font-weight="600" letter-spacing="1.6" class="mono">POLITEKNIK NEGERI MALANG // D-IV TEKNIK INFORMATIKA</text>
+      <text x="1144" y="36" text-anchor="end" fill="#64748B" font-size="11.5" font-weight="600" letter-spacing="1.4" class="mono">SEMESTERS 01–08 · TI-1I</text>
+    </g>
+
+    <!-- Left Editorial Column -->
+    <g transform="translate(56, 94)">
+      <rect x="0" y="0" width="194" height="26" rx="13" fill="#F89820" fill-opacity="0.12" stroke="#F89820" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="97" y="17" text-anchor="middle" fill="#FBBF24" font-size="10.5" font-weight="700" letter-spacing="1.4" class="mono">ACADEMIC ARCHIVE</text>
+
+      <text x="0" y="86" fill="#F8FAFC" font-size="56" font-weight="800" letter-spacing="-1.6" class="sans">Programing<tspan fill="url(#titleAccent)">Task</tspan></text>
+
+      <rect x="2" y="102" width="118" height="3.5" rx="1.75" fill="url(#titleAccent)" class="accent-bar"/>
+
+      <text x="0" y="138" fill="#94A3B8" font-size="15.5" font-weight="400" class="sans">Multi-semester coursework archive organized by semester and</text>
+      <text x="0" y="161" fill="#94A3B8" font-size="15.5" font-weight="400" class="sans">weekly jobsheets — source code, lab reports &amp; verified outputs.</text>
+
+      <!-- Metadata chips -->
+      <g transform="translate(0, 194)">
+        <rect x="0" y="0" width="132" height="32" rx="8" fill="#131B2B" stroke="#243044" stroke-width="1"/>
+        <circle cx="16" cy="16" r="3.5" fill="#34D399"/>
+        <text x="28" y="20" fill="#E2E8F0" font-size="12" font-weight="600" class="mono">8 Semesters</text>
+
+        <rect x="144" y="0" width="134" height="32" rx="8" fill="#131B2B" stroke="#243044" stroke-width="1"/>
+        <circle cx="160" cy="16" r="3.5" fill="#F89820"/>
+        <text x="172" y="20" fill="#E2E8F0" font-size="12" font-weight="600" class="mono">14 Lab Weeks</text>
+
+        <rect x="290" y="0" width="140" height="32" rx="8" fill="#131B2B" stroke="#243044" stroke-width="1"/>
+        <circle cx="306" cy="16" r="3.5" fill="#38BDF8"/>
+        <text x="318" y="20" fill="#E2E8F0" font-size="12" font-weight="600" class="mono">98 Java Files</text>
+      </g>
+    </g>
+
+    <!-- Right Workspace Tree Card -->
+    <g class="float-card">
+      <rect x="674" y="88" width="474" height="248" rx="14" fill="#030712" fill-opacity="0.55"/>
+      <rect x="670" y="82" width="474" height="248" rx="14" fill="#0E1525" stroke="#26334D" stroke-width="1.2"/>
+
+      <!-- Window Header -->
+      <path d="M670 96 Q670 82 684 82 L1130 82 Q1144 82 1144 96 L1144 118 L670 118 Z" fill="#131C2E"/>
+      <line x1="670" y1="118" x2="1144" y2="118" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="690" cy="100" r="4.5" fill="#EF4444" fill-opacity="0.85"/>
+      <circle cx="706" cy="100" r="4.5" fill="#F59E0B" fill-opacity="0.85"/>
+      <circle cx="722" cy="100" r="4.5" fill="#10B981" fill-opacity="0.85"/>
+      <text x="742" y="104" fill="#94A3B8" font-size="11.5" font-weight="500" class="mono">ProgramingTask / workspace</text>
+
+      <rect x="1054" y="90" width="74" height="20" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.4"/>
+      <text x="1091" y="103.5" text-anchor="middle" fill="#34D399" font-size="10" font-weight="700" letter-spacing="1" class="mono">INDEXED</text>
+
+      <!-- Active Semester1 Highlight Row -->
+      <rect x="682" y="144" width="450" height="26" rx="6" fill="#F89820" fill-opacity="0.10" stroke="#F89820" stroke-opacity="0.30" stroke-width="1"/>
+
+      <!-- Directory Tree -->
+      <g font-size="12" class="mono">
+        <text x="692" y="138" fill="#38BDF8" font-weight="700">ProgramingTask/</text>
+
+        <line x1="700" y1="145" x2="700" y2="270" stroke="#334155" stroke-width="1.2"/>
+        <line x1="700" y1="157" x2="716" y2="157" stroke="#F89820" stroke-width="1.5" class="tree-dash"/>
+        <text x="722" y="161" fill="#FBBF24" font-weight="700">Semester1/ <tspan fill="#94A3B8" font-weight="400">week01..week16</tspan></text>
+        <text x="1122" y="161" text-anchor="end" fill="#34D399" font-size="11" font-weight="700">ACTIVE</text>
+
+        <line x1="700" y1="184" x2="716" y2="184" stroke="#334155" stroke-width="1.2"/>
+        <text x="722" y="188" fill="#CBD5E1">Semester2/ <tspan fill="#64748B">week01..weekN</tspan></text>
+        <text x="1122" y="188" text-anchor="end" fill="#64748B" font-size="11">QUEUED</text>
+
+        <line x1="700" y1="210" x2="716" y2="210" stroke="#334155" stroke-width="1.2"/>
+        <text x="722" y="214" fill="#CBD5E1">Semester3/ <tspan fill="#64748B">week01..weekN</tspan></text>
+        <text x="1122" y="214" text-anchor="end" fill="#64748B" font-size="11">QUEUED</text>
+
+        <line x1="700" y1="236" x2="716" y2="236" stroke="#334155" stroke-width="1.2"/>
+        <text x="722" y="240" fill="#94A3B8">Semester4/ .. Semester7/</text>
+        <text x="1122" y="240" text-anchor="end" fill="#64748B" font-size="11">READY</text>
+
+        <line x1="700" y1="262" x2="716" y2="262" stroke="#334155" stroke-width="1.2"/>
+        <text x="722" y="266" fill="#94A3B8">Semester8/ <tspan fill="#64748B">final archive slot</tspan></text>
+        <text x="1122" y="266" text-anchor="end" fill="#64748B" font-size="11">READY</text>
+      </g>
+
+      <!-- Terminal Prompt Strip -->
+      <rect x="682" y="282" width="450" height="36" rx="8" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
+      <text x="696" y="304.5" fill="#34D399" font-size="11.5" font-weight="600" class="mono">$ <tspan fill="#94A3B8">javac -d out Semester1/week*/*.java</tspan> <tspan fill="#34D399">✓ 98 OK</tspan></text>
+      <rect x="1038" y="293" width="7" height="14" rx="1" fill="#38BDF8" class="cursor"/>
+    </g>
+
+    <rect x="0" y="0" width="900" height="370" fill="url(#sheenGrad)" class="sheen"/>
+    <rect x="1" y="1" width="1198" height="368" rx="19" fill="none" stroke="#243044" stroke-width="1.5"/>
+  </g>
+</svg>

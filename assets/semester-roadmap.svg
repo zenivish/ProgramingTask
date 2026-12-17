@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="370" role="img" aria-label="8-Semester Academic Progression Roadmap">
+  <defs>
+    <linearGradient id="activeCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0D1422"/>
+    </linearGradient>
+    <linearGradient id="queuedCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1420"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+      @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .track-active { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+      .live-dot { animation: livePulse 2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Container -->
+  <rect x="0" y="0" width="1200" height="370" rx="16" fill="#080C14" stroke="#1E293B" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1.8" class="mono">8-SEMESTER ACADEMIC ROADMAP</text>
+  <text x="1172" y="34" text-anchor="end" fill="#475569" font-size="11" font-weight="600" letter-spacing="1.2" class="mono">D-IV INFORMATICS ENGINEERING · POLINEMA</text>
+  <line x1="24" y1="48" x2="1176" y2="48" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Row 1 Connectors (y=130) -->
+  <path d="M 282 130 L 322 130" stroke="#F89820" stroke-width="2" fill="none" class="track-active"/>
+  <path d="M 580 130 L 620 130" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+  <path d="M 878 130 L 918 130" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+
+  <!-- Row transition connector (S4 bottom -> S5 top) -->
+  <path d="M 1047 196 L 1047 212 L 153 212 L 153 226" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+
+  <!-- Row 2 Connectors (y=288) -->
+  <path d="M 282 288 L 322 288" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+  <path d="M 580 288 L 620 288" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+  <path d="M 878 288 L 918 288" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+
+  <!-- Traveling Signal Pulse on S1 -> S2 -->
+  <circle r="4" fill="#FBBF24" filter="url(#glow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 282 130 L 322 130"/>
+  </circle>
+
+  <!-- SEMESTER 1 (ACTIVE / COMPLETED) -->
+  <g transform="translate(24, 68)">
+    <rect width="258" height="126" rx="12" fill="url(#activeCard)" stroke="#F89820" stroke-opacity="0.65" stroke-width="1.4"/>
+    <rect x="0" y="0" width="258" height="3.5" rx="1.75" fill="#F89820"/>
+    <circle cx="236" cy="24" r="4" fill="#34D399" class="live-dot"/>
+    <text x="18" y="28" fill="#FBBF24" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 01</text>
+    <text x="18" y="54" fill="#F8FAFC" font-size="17" font-weight="700" class="sans">Dasar Pemrograman</text>
+    <text x="18" y="76" fill="#94A3B8" font-size="12" class="sans">Java SE · Logic, Loops, Arrays &amp; Recursion</text>
+    <rect x="18" y="92" width="102" height="22" rx="6" fill="#34D399" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.4"/>
+    <text x="69" y="107" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700" class="mono">14W · 98 FILES</text>
+    <text x="240" y="107" text-anchor="end" fill="#FBBF24" font-size="10.5" font-weight="700" class="mono">COMPLETE</text>
+  </g>
+
+  <!-- SEMESTER 2 -->
+  <g transform="translate(322, 68)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#38BDF8" fill-opacity="0.4"/>
+    <text x="18" y="28" fill="#38BDF8" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 02</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester2/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" class="mono">UPCOMING</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 3 -->
+  <g transform="translate(620, 68)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#334155"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 03</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester3/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">QUEUED</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 4 -->
+  <g transform="translate(918, 68)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#334155"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 04</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester4/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">QUEUED</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 5 -->
+  <g transform="translate(24, 226)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#334155"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 05</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester5/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">QUEUED</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 6 -->
+  <g transform="translate(322, 226)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#334155"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 06</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester6/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">QUEUED</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 7 -->
+  <g transform="translate(620, 226)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#334155"/>
+    <text x="18" y="28" fill="#64748B" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 07</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester7/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">QUEUED</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+
+  <!-- SEMESTER 8 -->
+  <g transform="translate(918, 226)">
+    <rect width="258" height="126" rx="12" fill="url(#queuedCard)" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="0" y="0" width="258" height="2.5" rx="1.25" fill="#A78BFA" fill-opacity="0.35"/>
+    <text x="18" y="28" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.4" class="mono">SEMESTER 08</text>
+    <text x="18" y="54" fill="#CBD5E1" font-size="17" font-weight="700" class="sans">Semester8/</text>
+    <text x="18" y="76" fill="#64748B" font-size="12" class="sans">Directory initialized · week01..weekN</text>
+    <rect x="18" y="92" width="84" height="22" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#334155"/>
+    <text x="60" y="107" text-anchor="middle" fill="#64748B" font-size="10.5" font-weight="600" class="mono">CAPSTONE</text>
+    <text x="240" y="107" text-anchor="end" fill="#475569" font-size="10.5" class="mono">READY</text>
+  </g>
+</svg>
